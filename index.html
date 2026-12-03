@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formação do Investidor CPF Iniciante — 60 Perguntas Fundamentais</title>
+  <style>
+    :root {
+      --azul: #1a5276;
+      --azul-claro: #2980b9;
+      --cinza-fundo: #f4f6f7;
+      --cinza-borda: #d5dbdb;
+      --texto: #2c3e50;
+      --texto-suave: #5d6d7e;
+      --branco: #ffffff;
+      --verde: #1e8449;
+      --amarelo: #b7950b;
+      --vermelho: #922b21;
+      --radius: 12px;
+      --sombra: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cinza-fundo);
+      color: var(--texto);
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    header { text-align: center; padding: 32px 12px 20px; }
+    header h1 {
+      font-size: 1.7rem; color: var(--azul);
+      margin-bottom: 8px; letter-spacing: -0.3px;
+    }
+    header p { color: var(--texto-suave); font-size: 0.95rem; max-width: 640px; margin: 0 auto; }
+
+    .aviso {
+      background: #fef9e7;
+      border-left: 4px solid var(--amarelo);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #7d6608;
+      margin: 20px 0;
+    }
+
+    /* BUSCA */
+    .busca-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--cinza-fundo);
+      padding: 12px 0;
+    }
+    .busca-wrap input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 2px solid var(--cinza-borda);
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--branco);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .busca-wrap input:focus { border-color: var(--azul-claro); }
+
+    /* NAVEGAÇÃO */
+    .modulos-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 12px;
+    }
+    .modulos-nav button {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border: 1px solid var(--cinza-borda);
+      border-radius: 999px;
+      background: var(--branco);
+      color: var(--texto-suave);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .modulos-nav button.ativo,
+    .modulos-nav button:hover {
+      background: var(--azul);
+      color: var(--branco);
+      border-color: var(--azul);
+    }
+
+    /* CONTADOR */
+    .contador {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      margin: 0 0 16px;
+      padding: 0 4px;
+      text-align: right;
+      min-height: 1.3em;
+    }
+    .contador.vazio { color: var(--vermelho); font-weight: 600; }
+
+    /* MENSAGEM SEM RESULTADOS */
+    .sem-resultados {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--branco);
+      border: 1px dashed var(--cinza-borda);
+      border-radius: var(--radius);
+      color: var(--texto-suave);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .link-limpar {
+      background: none;
+      border: none;
+      color: var(--azul-claro);
+      cursor: pointer;
+      font-size: inherit;
+      padding: 0;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    /* MÓDULOS */
+    .modulo { margin-bottom: 36px; }
+    .modulo-titulo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azul);
+      padding: 12px 0 8px;
+      border-bottom: 2px solid var(--azul);
+      margin-bottom: 16px;
+    }
+    .modulo-titulo span {
+      font-weight: 400;
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* FAQ ITEM */
+    .faq-item {
+      background: var(--branco);
+      border: 1px solid var(--cinza-borda);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: border-color 0.2s;
+    }
+    .faq-item[open] { border-color: var(--azul-claro); }
+    .faq-item summary {
+      padding: 16px 18px;
+      font-weight: 600;
+      font-size: 0.97rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--texto);
+      transition: background 0.15s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { background: #f0f4f8; }
+    .faq-item summary .num {
+      color: var(--azul-claro);
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 28px;
+    }
+    .faq-item summary .pergunta { flex: 1; }
+    .faq-item summary .icone {
+      font-size: 1.2rem;
+      color: var(--azul-claro);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .faq-item[open] summary .icone { transform: rotate(45deg); }
+
+    .faq-conteudo {
+      padding: 0 18px 18px 46px;
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+    }
+    .faq-conteudo h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px 0 4px;
+    }
+    .tag-fato { color: var(--verde); }
+    .tag-interpretacao { color: var(--amarelo); }
+    .tag-hipotese { color: var(--vermelho); }
+    .faq-conteudo p { margin-bottom: 8px; }
+    .faq-conteudo ul { margin: 4px 0 8px 20px; }
+    .faq-conteudo li { margin-bottom: 4px; }
+
+    .exemplo {
+      background: #eaf2f8;
+      border-left: 3px solid var(--azul-claro);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .exemplo strong { color: var(--azul); }
+
+    .exercicio {
+      background: #f9f9f9;
+      border: 1px dashed var(--cinza-borda);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    .exercicio .gabarito {
+      margin-top: 6px;
+      color: var(--verde);
+      font-size: 0.85rem;
+    }
+
+    .fontes {
+      font-size: 0.8rem;
+      color: #85929e;
+      margin-top: 12px;
+      border-top: 1px solid var(--cinza-borda);
+      padding-top: 8px;
+    }
+    .fontes a {
+      color: var(--azul-claro);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .fontes a:hover { text-decoration: underline; }
+
+    /* UTILITÁRIO */
+    .oculto { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 32px 12px 48px;
+      font-size: 0.82rem;
+      color: #85929e;
+    }
+
+    @media (max-width: 520px) {
+      .faq-conteudo { padding: 0 14px 16px 14px; }
+      header h1 { font-size: 1.4rem; }
+      .modulos-nav button { padding: 7px 11px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Formação do Investidor CPF Iniciante</h1>
+      <p>60 perguntas fundamentais para compreender onde você coloca seu dinheiro, quanto pode ganhar, quais riscos assume e como funciona a tributação.</p>
+    </header>
+
+    <div class="aviso">
+      <strong>Aviso educativo:</strong> este material é gratuito e não contém recomendação de compra ou venda de ativos. Todas as decisões de investimento são de responsabilidade exclusiva do leitor. Os dados têm caráter ilustrativo e devem ser conferidos nas fontes oficiais na data da consulta.
+    </div>
+
+    <div class="busca-wrap">
+      <input type="search" id="busca" placeholder="Buscar por palavra-chave (ex.: Selic, FGC, CDB, inflação)…" aria-label="Buscar perguntas" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+    </div>
+
+    <nav class="modulos-nav" id="modulosNav" aria-label="Filtrar por módulo">
+      <button class="ativo" data-modulo="todos">Todos</button>
+      <button data-modulo="1">Fundamentos da economia</button>
+      <button data-modulo="2">Sistema Financeiro</button>
+      <button data-modulo="3">Inflação e juros</button>
+      <button data-modulo="4">Proteção do patrimônio</button>
+      <button data-modulo="5">Renda fixa</button>
+      <button data-modulo="6">Tributação</button>
+      <button data-modulo="7">Matemática e gestão</button>
+    </nav>
+
+    <p id="contador" class="contador" aria-live="polite"></p>
+
+    <p id="semResultados" class="sem-resultados oculto">
+      Nenhuma pergunta encontrada<span id="termoMostrado"></span>.
+      <button type="button" id="btnLimpar" class="link-limpar">Limpar busca</button>
+    </p>
+
+    <main id="faqContainer"></main>
+
+    <footer>
+      <p>Material educativo gratuito — elaborado com base em fontes oficiais consultadas em dezembro de 2026.</p>
+      <p>As informações não constituem recomendação de investimento.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       BASE DE DADOS DAS 60 PERGUNTAS
+       (conteúdo mantido idêntico ao da versão anterior)
+       ============================================================ */
+    const capitulos = [
+      /* MÓDULO 1 — Fundamentos da economia */
+      {
+        modulo: 1, numero: 1, pergunta: "O que é economia?",
+        conceito: "Economia é o estudo de como as pessoas e a sociedade escolhem usar recursos limitados para produzir bens e serviços e distribuí-los entre os indivíduos.",
+        explicacao: "Em termos simples, a economia existe porque os recursos são escassos: tempo, dinheiro, matérias-primas e trabalho não são infinitos. Por isso, toda escolha envolve um trade-off — abrir mão de algo para obter outra coisa. No dia a dia do investidor iniciante, a economia ajuda a entender por que os preços mudam, por que os juros existem e como as decisões do governo afetam o seu bolso.",
+        fato: "A economia é dividida classicamente em microeconomia (comportamento de consumidores e empresas) e macroeconomia (agregados como PIB, inflação e desemprego).",
+        interpretacao: "Compreender noções básicas de economia reduz a chance de o investidor iniciante tomar decisões por impulso ou por notícias isoladas.",
+        hipotese: "Se o investidor entende que recursos são escassos e que toda escolha tem custo, ele tende a planejar melhor o uso do dinheiro.",
+        exemplo: "Uma pessoa que decide gastar R$ 500 em um jantar hoje abre mão de investir esses R$ 500 e receber juros no futuro. Esse é o custo de oportunidade da escolha.",
+        exercicio: "O que significa dizer que a economia lida com recursos escassos?",
+        gabarito: "Significa que os recursos disponíveis (dinheiro, tempo, matérias-primas) são limitados, e por isso é preciso escolher como usá-los, abrindo mão de alternativas.",
+        fontes: "BCB — Caderno de Educação Financeira (consulta: 03/12/2026). IBGE — Conceitos básicos de economia (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 2, pergunta: "Qual é a diferença entre microeconomia e macroeconomia?",
+        conceito: "Microeconomia estuda o comportamento de agentes individuais (consumidores, empresas, setores). Macroeconomia estuda o conjunto da economia (PIB, inflação, juros, câmbio, desemprego).",
+        explicacao: "A microeconomia olha para a árvore; a macroeconomia olha para a floresta. Quando você analisa se vale a pena comprar um CDB de um banco específico, está no campo micro. Quando acompanha a decisão do Copom sobre a Selic, está no campo macro.",
+        fato: "O Copom define a meta da Selic com base em indicadores macroeconômicos, como IPCA, expectativas de inflação e atividade econômica.",
+        interpretacao: "O investidor iniciante precisa das duas lentes: a macro para entender o ambiente de juros e inflação; a micro para escolher produtos, emissores e prazos.",
+        hipotese: "Se a inflação esperada sobe, o Copom tende a manter ou elevar a Selic, o que afeta a rentabilidade de CDBs pós-fixados e o preço de títulos prefixados.",
+        exemplo: "Um CDB que paga 100% do CDI é uma decisão micro. A taxa do CDI, por sua vez, é influenciada pela Selic, que é uma decisão macro.",
+        exercicio: "A decisão do Copom de manter a Selic em 13,75% ao ano é um tema de micro ou de macroeconomia?",
+        gabarito: "Macroeconomia, porque envolve a política monetária do país e afeta o conjunto da economia.",
+        fontes: "BCB — Relatório de Política Monetária (consulta: 03/12/2026). IBGE — Contas Nacionais (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 3, pergunta: "O que é escassez de recursos?",
+        conceito: "Escassez é a condição em que os recursos disponíveis são limitados diante das necessidades e desejos ilimitados das pessoas.",
+        explicacao: "A escassez não significa pobreza absoluta: ela existe em qualquer sociedade, inclusive nas mais ricas. O que muda é o grau de acesso aos recursos. No investimento, a escassez aparece na forma de capital limitado: você não pode investir em tudo ao mesmo tempo, precisa priorizar.",
+        fato: "A escassez é o problema central da economia, segundo a definição clássica de Lionel Robbins (1932).",
+        interpretacao: "Reconhecer a escassez ajuda o investidor a evitar o endividamento para tentar acompanhar ganhos de terceiros.",
+        hipotese: "Se o investidor respeita seus limites de capital, ele reduz o risco de alavancagem excessiva e de perdas financeiras.",
+        exemplo: "Com R$ 1.000 disponíveis, não é possível investir simultaneamente em Tesouro Selic, CDB e LCI sem dividir o valor. A escassez obriga a escolher.",
+        exercicio: "Por que a escassez existe mesmo em países ricos?",
+        gabarito: "Porque os desejos humanos são ilimitados, mas os recursos para satisfazê-los são finitos em qualquer sociedade.",
+        fontes: "BCB — Educação Financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 4, pergunta: "O que é custo de oportunidade?",
+        conceito: "Custo de oportunidade é o valor da melhor alternativa de que se abre mão ao fazer uma escolha.",
+        explicacao: "Toda decisão financeira tem um custo invisível: aquilo que você deixou de ganhar. Se você usa R$ 10 mil para comprar um carro, o custo de oportunidade é o rendimento que esse dinheiro teria gerado se estivesse investido. Não significa que comprar o carro seja errado — significa apenas que a escolha tem um preço econômico.",
+        fato: "O custo de oportunidade é um conceito central da teoria econômica e aparece em decisões de consumo, poupança e investimento.",
+        interpretacao: "O investidor iniciante deve considerar o custo de oportunidade antes de resgatar um investimento para consumir.",
+        hipotese: "Se o investimento rende 1% ao mês e o consumo hoje custa R$ 1.000, o custo de oportunidade de consumir agora é R$ 10 por mês de rendimento deixado de ganhar.",
+        exemplo: "R$ 1.000 investidos a 1% ao mês rendem R$ 10 no primeiro mês. Se você gastar os R$ 1.000 hoje, o custo de oportunidade é o rendimento que deixará de receber.",
+        exercicio: "Qual é o custo de oportunidade de deixar R$ 5.000 na poupança em vez de investir em um CDB que rende mais?",
+        gabarito: "É a diferença de rendimento entre o CDB e a poupança no período considerado.",
+        fontes: "BCB — Caderno de Educação Financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 5, pergunta: "O que é moeda e quais são suas funções?",
+        conceito: "Moeda é o instrumento aceito socialmente para intermediar trocas, medir valor e acumular riqueza.",
+        explicacao: "A moeda tem três funções clássicas: (1) meio de troca — evita o escambo; (2) unidade de conta — permite comparar preços; (3) reserva de valor — permite guardar poder de compra para o futuro. No Brasil, a moeda oficial é o real (BRL), emitido pelo Banco Central.",
+        fato: "O real foi instituído em 1º de julho de 1994 pelo Plano Real.",
+        interpretacao: "A inflação corrói a função de reserva de valor da moeda, por isso investir é uma forma de proteger o poder de compra.",
+        hipotese: "Se a inflação for de 4,63% ao ano e a poupança render menos que isso, a moeda guardada perde poder de compra.",
+        exemplo: "Se você guarda R$ 100 em casa por um ano e a inflação é de 4,63%, no ano seguinte esses R$ 100 compram aproximadamente o que R$ 95,57 compravam no início.",
+        exercicio: "Quais são as três funções clássicas da moeda?",
+        gabarito: "Meio de troca, unidade de conta e reserva de valor.",
+        fontes: "BCB — O que é moeda (consulta: 03/12/2026). IBGE — IPCA outubro 2026: 4,63% em 12 meses (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 6, pergunta: "O que é poder de compra?",
+        conceito: "Poder de compra é a quantidade de bens e serviços que uma unidade monetária consegue adquirir.",
+        explicacao: "Quando os preços sobem, o poder de compra da moeda cai. Se o seu salário não acompanha a inflação, você compra menos com o mesmo dinheiro. Por isso, investir acima da inflação é essencial para preservar o poder de compra ao longo do tempo.",
+        fato: "O IPCA acumulou 4,63% em 12 meses até outubro de 2026, segundo o IBGE.",
+        interpretacao: "Um investimento que rende menos que o IPCA reduz o poder de compra do investidor.",
+        hipotese: "Se a inflação for 4,63% ao ano e o investimento render 4%, o poder de compra cai aproximadamente 0,6% no ano.",
+        exemplo: "R$ 1.000 que compravam uma cesta de produtos em outubro de 2025 precisariam de R$ 1.046,30 em outubro de 2026 para comprar a mesma cesta, considerando o IPCA de 4,63%.",
+        exercicio: "Se a inflação é de 4,63% ao ano e seu investimento rende 4% ao ano, você ganhou ou perdeu poder de compra?",
+        gabarito: "Perdeu poder de compra, porque o rendimento ficou abaixo da inflação.",
+        fontes: "IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 1, numero: 7, pergunta: "O que é PIB?",
+        conceito: "PIB (Produto Interno Bruto) é a soma de todos os bens e serviços finais produzidos dentro do território de um país em um período.",
+        explicacao: "O PIB mede o tamanho da economia. Quando o PIB cresce, em geral há mais produção, renda e emprego. Quando recua, a atividade econômica desacelera. O investidor iniciante acompanha o PIB para entender o ambiente macroeconômico, mas não precisa decorar números: basta saber que ele influencia decisões de juros e de crédito.",
+        fato: "O PIB brasileiro chegou a R$ 3,5 trilhões no terceiro trimestre de 2026, segundo o IBGE. Na comparação com o mesmo trimestre de 2025, houve alta de 1,1%; no acumulado do ano até setembro, alta de 1,9%.",
+        interpretacao: "O crescimento do PIB pode influenciar a arrecadação do governo e a política de juros, mas não determina sozinho a rentabilidade de um investimento.",
+        hipotese: "Se o PIB desacelera de forma persistente, o Banco Central pode ter espaço para cortar juros, o que tende a favorecer títulos prefixados já emitidos.",
+        exemplo: "Se o PIB de um trimestre cresce 1,1% em relação ao trimestre anterior, isso indica expansão da atividade econômica no período.",
+        exercicio: "O PIB mede a produção de um país em um período. O que significa dizer que o PIB cresceu 1,1% no terceiro trimestre de 2026?",
+        gabarito: "Significa que a soma dos bens e serviços finais produzidos no país foi 1,1% maior do que no trimestre anterior, descontados os efeitos sazonais.",
+        fontes: "IBGE — Contas Nacionais Trimestrais, 3º trimestre de 2026 (consulta: 03/12/2026). Agência Gov — PIB avança 1,9% no acumulado até setembro (02/12/2026)."
+      },
+      {
+        modulo: 1, numero: 8, pergunta: "Qual é a diferença entre PIB nominal e PIB real?",
+        conceito: "PIB nominal é medido a preços correntes do período. PIB real é medido a preços constantes de um ano-base, descontando o efeito da inflação.",
+        explicacao: "O PIB nominal pode crescer apenas porque os preços subiram, sem que a produção tenha aumentado. O PIB real isola o efeito da inflação e mostra se o país realmente produziu mais. Para comparar o crescimento ao longo do tempo, usa-se o PIB real.",
+        fato: "O IBGE divulga o PIB em valores correntes e também em volume (real), com ajuste sazonal.",
+        interpretacao: "O investidor deve olhar o PIB real quando quer entender o crescimento genuíno da atividade, não apenas a inflação dos preços.",
+        hipotese: "Se o PIB nominal cresce 10% e a inflação é 6%, o crescimento real aproximado é de 4%.",
+        exemplo: "Um país que produz 100 unidades de um bem a R$ 10 cada tem PIB nominal de R$ 1.000. No ano seguinte, produz as mesmas 100 unidades, mas o preço sobe para R$ 11. O PIB nominal vai a R$ 1.100, mas o PIB real permanece em R$ 1.000 (a preços do ano-base).",
+        exercicio: "Por que o PIB real é mais adequado que o PIB nominal para comparar o crescimento econômico entre anos?",
+        gabarito: "Porque o PIB real desconta a inflação e reflete apenas a variação da quantidade produzida, não a variação de preços.",
+        fontes: "IBGE — Notas técnicas das Contas Nacionais (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 2 — Sistema Financeiro Nacional */
+      {
+        modulo: 2, numero: 9, pergunta: "O que é o Sistema Financeiro Nacional?",
+        conceito: "O Sistema Financeiro Nacional (SFN) é o conjunto de instituições, normas e instrumentos que organizam a intermediação de recursos entre poupadores e tomadores.",
+        explicacao: "O SFN é composto por órgãos normativos (CMN), supervisores (BCB, CVM, SUSEP, PREVIC) e operadores (bancos, corretoras, distribuidoras, bolsa). Ele existe para que o dinheiro circule com segurança e para que as regras sejam cumpridas por todos os participantes.",
+        fato: "O SFN é regulado e monitorado principalmente pelo CMN, pelo BCB e pela CVM, conforme o segmento de atuação.",
+        interpretacao: "Conhecer a estrutura do SFN ajuda o investidor a saber a quem recorrer em caso de dúvida ou problema com uma instituição.",
+        hipotese: "Se uma corretora não cumpre as regras da CVM, o investidor pode registrar reclamação na própria CVM ou no BCB, dependendo do produto.",
+        exemplo: "Ao abrir conta em uma corretora para investir em Tesouro Direto, o investidor interage com uma instituição operadora do SFN, supervisionada pelo BCB e pela CVM.",
+        exercicio: "Quem são os principais órgãos normativos e supervisores do SFN?",
+        gabarito: "CMN (normativo), BCB (supervisor bancário e de câmbio) e CVM (supervisor do mercado de valores mobiliários).",
+        fontes: "BCB — Sistema Financeiro Nacional (consulta: 03/12/2026). B3 — Estrutura do Mercado Financeiro (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 2, numero: 10, pergunta: "Qual é a função do Conselho Monetário Nacional?",
+        conceito: "O CMN é o órgão máximo normativo do SFN. Ele define as diretrizes das políticas monetária, cambial e creditícia e estabelece a meta de inflação.",
+        explicacao: "O CMN não executa a política, ele traça as regras. É composto pelo Ministro da Fazenda, pelo Ministro do Planejamento e pelo Presidente do Banco Central. Cabe ao CMN, por exemplo, fixar a meta de inflação que o BCB deve perseguir.",
+        fato: "O CMN é a autoridade máxima do SFN e define a meta de inflação a ser perseguida pelo Banco Central.",
+        interpretacao: "As decisões do CMN afetam indiretamente a rentabilidade dos investimentos, porque definem o rumo da política de juros e de crédito.",
+        hipotese: "Se o CMN alterar a meta de inflação, o BCB pode ajustar a trajetória da Selic, impactando títulos pós-fixados e prefixados.",
+        exemplo: "A meta de inflação para 2026 foi definida pelo CMN antes do início do ano, e o BCB conduz a política monetária para tentar cumpri-la.",
+        exercicio: "O CMN executa a política monetária ou apenas define suas diretrizes?",
+        gabarito: "O CMN define as diretrizes; a execução cabe ao Banco Central.",
+        fontes: "BCB — Conselho Monetário Nacional (consulta: 03/12/2026). B3 — Ambiente regulatório (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 2, numero: 11, pergunta: "Qual é a função do Banco Central do Brasil?",
+        conceito: "O BCB é o órgão executor da política monetária, cambial e creditícia. Também supervisiona instituições financeiras e emite moeda.",
+        explicacao: "O Banco Central define a taxa Selic nas reuniões do Copom, controla a liquidez do sistema, administra as reservas internacionais e fiscaliza bancos e corretoras. É a instituição que garante o funcionamento ordenado do sistema de pagamentos e a estabilidade do poder de compra da moeda.",
+        fato: "O Copom manteve a meta da Selic em 13,75% ao ano na reunião de novembro de 2026.",
+        interpretacao: "A Selic é o principal instrumento de política monetária e influencia diretamente o custo do crédito e a rentabilidade da renda fixa.",
+        hipotese: "Se o BCB elevar a Selic, os CDBs pós-fixados tendem a render mais no curto prazo, enquanto títulos prefixados já emitidos podem perder valor de mercado.",
+        exemplo: "Uma decisão do Copom de manter a Selic em 13,75% ao ano afeta o rendimento de um CDB de liquidez diária atrelado ao CDI, que costuma acompanhar a Selic.",
+        exercicio: "Qual é o principal instrumento de política monetária usado pelo BCB para controlar a inflação?",
+        gabarito: "A taxa Selic, definida pelo Copom.",
+        fontes: "BCB — Copom, comunicado de novembro de 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 2, numero: 12, pergunta: "Qual é a função da Comissão de Valores Mobiliários (CVM)?",
+        conceito: "A CVM regula, fiscaliza e disciplina o mercado de valores mobiliários no Brasil, protegendo os investidores e coibindo fraudes.",
+        explicacao: "A CVM atua sobre ações, debêntures, fundos de investimento, ofertas públicas e a atuação de corretoras e distribuidoras. Ela pode investigar, aplicar sanções e exigir divulgação de informações pelas companhias abertas.",
+        fato: "A CVM é uma autarquia vinculada ao Ministério da Fazenda, criada pela Lei 6.385/1976.",
+        interpretacao: "O investidor pode consultar o site da CVM para verificar se uma corretora é autorizada e para acessar processos de supervisão.",
+        hipotese: "Se uma oferta de investimento promete retorno fixo alto sem registro na CVM, há indício de irregularidade.",
+        exemplo: "Antes de investir em um fundo, o investidor pode verificar se o gestor e o fundo estão registrados na CVM.",
+        exercicio: "Qual órgão fiscaliza a atuação de corretoras no mercado de ações?",
+        gabarito: "A CVM (Comissão de Valores Mobiliários).",
+        fontes: "CVM — Site institucional (consulta: 03/12/2026). B3 — Estrutura do mercado (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 2, numero: 13, pergunta: "Qual é a função da B3?",
+        conceito: "A B3 é a bolsa de valores oficial do Brasil. Ela oferece infraestrutura para negociação, registro, compensação e liquidação de ativos.",
+        explicacao: "A B3 não define a rentabilidade dos produtos: ela fornece o ambiente onde as negociações acontecem e registra as operações. Também calcula e divulga o CDI, a taxa referencial usada em muitos investimentos de renda fixa.",
+        fato: "A taxa DI (CDI) é calculada e divulgada diariamente pela B3 com base nas operações entre instituições financeiras.",
+        interpretacao: "A B3 é uma peça de infraestrutura do mercado, não uma recomendadora de investimentos.",
+        hipotese: "Se a B3 alterar regras de liquidação, os prazos de disponibilidade de recursos podem mudar para determinados produtos.",
+        exemplo: "Ao comprar um CDB em uma corretora, o título é registrado na B3, o que dá segurança jurídica à operação.",
+        exercicio: "A B3 define a taxa Selic?",
+        gabarito: "Não. A Selic é definida pelo Copom (BCB). A B3 calcula e divulga o CDI.",
+        fontes: "B3 — Site institucional (consulta: 03/12/2026). B3 — Taxa DI (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 2, numero: 14, pergunta: "Qual é a diferença entre bancos, corretoras e distribuidoras de valores mobiliários?",
+        conceito: "Bancos captam recursos e concedem crédito. Corretoras intermedeiam a compra e venda de valores mobiliários. Distribuidoras colocam títulos no mercado em nome de emissores.",
+        explicacao: "O banco cria produtos como CDB, LCI e LCA. A corretora é a porta de entrada do investidor para comprar esses produtos e também Tesouro Direto, ações e fundos. A distribuidora atua na colocação de novas emissões, muitas vezes ligada a um banco ou a uma corretora. Todas são supervisionadas pelo BCB e/ou pela CVM, conforme a atividade.",
+        fato: "Bancos, corretoras e distribuidoras integram o SFN e estão sujeitos a regras de capital, governança e transparência.",
+        interpretacao: "Para o iniciante, a distinção prática é: o banco emite o CDB; a corretora permite comprá-lo; a distribuidora ajuda a colocá-lo no mercado.",
+        hipotese: "Se uma corretora oferece um CDB de um banco, o risco de crédito é do banco emissor, não da corretora.",
+        exemplo: "Um CDB do Banco X é emitido pelo Banco X (risco de crédito do banco), distribuído pela Corretora Y e registrado na B3. O FGC cobre o CDB até R$ 250 mil por CPF e por instituição.",
+        exercicio: "Quem emite um CDB: o banco, a corretora ou a B3?",
+        gabarito: "O banco. A corretora intermedeia e a B3 registra a operação.",
+        fontes: "BCB — Instituições financeiras (consulta: 03/12/2026). CVM — Corretoras e distribuidoras (consulta: 03/12/2026). FGC — Regulamento (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 3 — Inflação e taxas de juros */
+      {
+        modulo: 3, numero: 15, pergunta: "O que é inflação?",
+        conceito: "Inflação é o aumento generalizado e contínuo dos preços de bens e serviços em uma economia.",
+        explicacao: "Não é o aumento de um produto isolado, mas de uma cesta ampla de consumo. A inflação reduz o poder de compra da moeda e é medida por índices como o IPCA, calculado pelo IBGE.",
+        fato: "O IPCA acumulou 4,63% em 12 meses até outubro de 2026, segundo o IBGE.",
+        interpretacao: "A inflação é o principal inimigo silencioso do investidor iniciante, porque corrói o valor real do dinheiro parado.",
+        hipotese: "Se a inflação permanecer acima da meta por muito tempo, o BCB tende a manter juros altos para contê-la.",
+        exemplo: "Uma cesta de produtos que custava R$ 100 em outubro de 2025 passou a custar R$ 104,63 em outubro de 2026, considerando a variação do IPCA.",
+        exercicio: "O que significa dizer que a inflação foi de 4,63% em 12 meses?",
+        gabarito: "Significa que, em média, os preços da cesta do IPCA subiram 4,63% nesse período.",
+        fontes: "IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 16, pergunta: "Como a inflação reduz o poder de compra?",
+        conceito: "A inflação reduz o poder de compra porque a mesma quantidade de dinheiro passa a comprar menos bens e serviços.",
+        explicacao: "Se o seu dinheiro rende menos que a inflação, você perde poder de compra. Para manter o padrão de vida, é preciso que os rendimentos ou salários cresçam, no mínimo, na mesma proporção da inflação.",
+        fato: "Com IPCA de 4,63% em 12 meses, quem manteve R$ 1.000 parados perdeu aproximadamente 4,63% de poder de compra no período.",
+        interpretacao: "Investir é uma forma de tentar preservar ou ampliar o poder de compra futuro.",
+        hipotese: "Se a inflação for 4,63% e o investimento render 4%, a perda real é de cerca de 0,6% no ano.",
+        exemplo: "R$ 1.000 parados por 12 meses, com IPCA de 4,63%, passam a comprar o equivalente a R$ 955,74 do início do período.",
+        exercicio: "Se a inflação é 4,63% ao ano e seu dinheiro não rende nada, qual é a perda aproximada de poder de compra em um ano?",
+        gabarito: "Aproximadamente 4,63%.",
+        fontes: "IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 17, pergunta: "O que é IPCA?",
+        conceito: "IPCA é o Índice Nacional de Preços ao Consumidor Amplo, calculado pelo IBGE. É o índice oficial de inflação do Brasil.",
+        explicacao: "O IPCA mede a variação de preços de uma cesta de produtos e serviços consumidos por famílias com renda de 1 a 40 salários mínimos. Ele é usado pelo BCB como referência para a meta de inflação.",
+        fato: "Em outubro de 2026, o IPCA variou 0,14% no mês, acumulou 4,10% no ano e 4,63% em 12 meses.",
+        interpretacao: "O IPCA é o índice mais relevante para o investidor pessoa física que quer medir a rentabilidade real de seus investimentos.",
+        hipotese: "Se o IPCA acelera, o BCB pode manter ou elevar a Selic, afetando a renda fixa.",
+        exemplo: "Um investimento que rendeu 10% no ano, com IPCA de 4,63%, teve ganho real aproximado de 5,13%.",
+        exercicio: "Qual órgão calcula o IPCA?",
+        gabarito: "O IBGE (Instituto Brasileiro de Geografia e Estatística).",
+        fontes: "IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 18, pergunta: "Qual é a diferença entre IPCA e IGP-M?",
+        conceito: "IPCA é o índice de inflação ao consumidor calculado pelo IBGE. IGP-M é um índice geral de preços calculado pela FGV, com peso maior no atacado.",
+        explicacao: "O IPCA reflete o custo de vida das famílias. O IGP-M é mais sensível a preços de commodities e ao câmbio, por isso pode oscilar mais. O IGP-M é muito usado em contratos de aluguel, enquanto o IPCA é a referência da meta de inflação.",
+        fato: "Em outubro de 2026, o IGP-M acumulou 5,24% em 12 meses, enquanto o IPCA acumulou 4,63% no mesmo período.",
+        interpretacao: "Para o investidor, o IPCA é mais relevante para medir poder de compra; o IGP-M interessa a quem tem contratos indexados a ele.",
+        hipotese: "Se os preços agrícolas sobem muito, o IGP-M tende a subir mais que o IPCA no curto prazo.",
+        exemplo: "Um aluguel indexado ao IGP-M teve reajuste de 5,24% em 12 meses até outubro de 2026, enquanto a inflação ao consumidor (IPCA) foi de 4,63%.",
+        exercicio: "Qual índice é usado como referência para a meta de inflação no Brasil?",
+        gabarito: "O IPCA.",
+        fontes: "IBGE — IPCA outubro 2026 (consulta: 03/12/2026). FGV IBRE — IGP-M outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 19, pergunta: "O que é Selic?",
+        conceito: "Selic é a taxa básica de juros da economia brasileira, definida pelo Copom a cada 45 dias.",
+        explicacao: "A Selic é a taxa dos empréstimos de um dia entre bancos e instituições financeiras, lastreados em títulos públicos. Ela serve de referência para todas as outras taxas de juros do país: crédito, financiamento e investimentos.",
+        fato: "O Copom manteve a meta da Selic em 13,75% ao ano na reunião de novembro de 2026.",
+        interpretacao: "A Selic é o principal instrumento do BCB para controlar a inflação e influencia diretamente a rentabilidade da renda fixa pós-fixada.",
+        hipotese: "Se a Selic cair, os CDBs pós-fixados tendem a render menos, mas títulos prefixados já emitidos podem se valorizar.",
+        exemplo: "Um CDB que paga 100% do CDI tem rentabilidade próxima da Selic, descontada uma pequena diferença técnica.",
+        exercicio: "Quem define a meta da Selic?",
+        gabarito: "O Copom (Comitê de Política Monetária) do Banco Central do Brasil.",
+        fontes: "BCB — Copom, novembro de 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 20, pergunta: "Como o Copom define a taxa Selic?",
+        conceito: "O Copom se reúne a cada 45 dias para analisar inflação, atividade econômica, câmbio e expectativas, e então decide a meta da Selic.",
+        explicacao: "A decisão busca convergir a inflação para a meta definida pelo CMN. O Copom divulga um comunicado após cada reunião explicando os motivos da decisão. Se a inflação está acima da meta, a tendência é manter ou elevar juros; se está abaixo, pode reduzir.",
+        fato: "Na 282ª reunião, em novembro de 2026, o Copom decidiu manter a Selic em 13,75% ao ano.",
+        interpretacao: "A decisão do Copom não é uma recomendação de investimento; é uma decisão de política monetária que afeta o ambiente econômico.",
+        hipotese: "Se as expectativas de inflação piorarem, o Copom pode sinalizar juros mais altos por mais tempo.",
+        exemplo: "O comunicado do Copom de novembro de 2026 afirmou que a decisão era compatível com a estratégia de convergência da inflação para a meta.",
+        exercicio: "Com que frequência o Copom se reúne para decidir a Selic?",
+        gabarito: "A cada 45 dias, aproximadamente.",
+        fontes: "BCB — Comunicado do Copom, novembro de 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 21, pergunta: "O que é CDI?",
+        conceito: "CDI é a taxa média dos empréstimos de um dia entre instituições financeiras, calculada pela B3.",
+        explicacao: "O CDI (Certificado de Depósito Interbancário) é usado como referência para a maioria dos investimentos de renda fixa pós-fixados. Ele costuma ficar muito próximo da Selic, com diferença técnica de alguns décimos de ponto percentual.",
+        fato: "Em 27 de novembro de 2026, o CDI estava em 13,65% ao ano, segundo a B3.",
+        interpretacao: "O CDI é a taxa que o investidor deve observar ao comparar CDBs, LCIs e LCAs que pagam “% do CDI”.",
+        hipotese: "Se o CDI sobe, os produtos atrelados a ele rendem mais no curto prazo.",
+        exemplo: "Um CDB que paga 100% do CDI rende aproximadamente 13,65% ao ano, antes de impostos, quando o CDI está nesse patamar.",
+        exercicio: "O CDI é definido pelo Copom ou calculado pela B3?",
+        gabarito: "É calculado e divulgado pela B3, com base nas operações entre instituições financeiras.",
+        fontes: "B3 — Taxa DI (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 22, pergunta: "Qual é a diferença entre Selic e CDI?",
+        conceito: "Selic é a taxa meta definida pelo Copom. CDI é a taxa efetiva dos empréstimos de um dia entre bancos, calculada pela B3.",
+        explicacao: "A Selic é a referência de política monetária. O CDI é a taxa que realmente aparece nos contratos de renda fixa pós-fixada. Na prática, o CDI costuma ficar cerca de 0,10 ponto percentual abaixo da Selic, mas essa diferença pode variar.",
+        fato: "Com a Selic em 13,75% ao ano, o CDI estava em 13,65% ao ano em novembro de 2026.",
+        interpretacao: "Quando um CDB paga “100% do CDI”, ele não paga exatamente a Selic, mas o CDI, que é ligeiramente menor.",
+        hipotese: "Se a Selic cair para 12%, o CDI provavelmente cairá para perto de 11,90% ao ano.",
+        exemplo: "Um CDB de 100% do CDI com CDI a 13,65% ao ano rende mais que um CDB de 95% do CDI nas mesmas condições.",
+        exercicio: "Qual taxa é mais usada como referência em CDBs pós-fixados: Selic ou CDI?",
+        gabarito: "CDI.",
+        fontes: "BCB — Copom, novembro de 2026 (consulta: 03/12/2026). B3 — Taxa DI (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 23, pergunta: "O que são juros nominais?",
+        conceito: "Juros nominais são a taxa de juros divulgada sem descontar a inflação.",
+        explicacao: "Quando um investimento promete “13,75% ao ano”, essa é a taxa nominal. Ela não diz quanto o investidor ganhará em poder de compra, porque parte do rendimento pode ser consumida pela inflação.",
+        fato: "A Selic meta de 13,75% ao ano é uma taxa nominal.",
+        interpretacao: "Para saber o ganho real, é preciso descontar a inflação da taxa nominal.",
+        hipotese: "Se a inflação for 4,63% e a taxa nominal for 13,75%, o ganho real é de aproximadamente 8,72%.",
+        exemplo: "R$ 1.000 a 13,75% ao ano rendem R$ 137,50 em 12 meses, mas parte desse rendimento apenas repõe a inflação.",
+        exercicio: "A taxa de 13,75% ao ano da Selic é nominal ou real?",
+        gabarito: "Nominal.",
+        fontes: "BCB — Copom, novembro de 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 24, pergunta: "O que são juros reais?",
+        conceito: "Juros reais são a taxa de juros descontada a inflação. Representam o ganho efetivo em poder de compra.",
+        explicacao: "A fórmula aproximada é: juro real ≈ juro nominal − inflação. A fórmula exata é: (1 + nominal) ÷ (1 + inflação) − 1. Os juros reais mostram se o investimento realmente aumentou o poder de compra.",
+        fato: "Com Selic de 13,75% e IPCA de 4,63%, o juro real exato é de aproximadamente 8,72% ao ano.",
+        interpretacao: "O investidor deve buscar investimentos com juro real positivo para preservar e ampliar patrimônio.",
+        hipotese: "Se a inflação superar a taxa nominal, o juro real fica negativo e o poder de compra diminui.",
+        exemplo: "Um investimento de 10% ao ano com inflação de 4,63% tem juro real aproximado de 5,13%.",
+        exercicio: "Como se calcula o juro real de forma aproximada?",
+        gabarito: "Juro real ≈ juro nominal − inflação.",
+        fontes: "BCB — Relatório de Política Monetária (consulta: 03/12/2026). IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 3, numero: 25, pergunta: "Como calcular a rentabilidade real de um investimento?",
+        conceito: "Rentabilidade real = [(1 + rentabilidade nominal) ÷ (1 + inflação)] − 1.",
+        explicacao: "Essa fórmula desconta o efeito da inflação sobre o rendimento. É diferente de simplesmente subtrair a inflação da taxa nominal, porque a subtração simples é uma aproximação que perde precisão quando os números são altos.",
+        fato: "A fórmula exata é usada por analistas e pelo BCB para calcular juros reais.",
+        interpretacao: "Calcular a rentabilidade real é essencial para comparar investimentos de forma justa.",
+        hipotese: "Se a inflação acelerar, a rentabilidade real de um investimento prefixado cai, mesmo que a taxa nominal permaneça a mesma.",
+        exemplo: "Investimento nominal de 13,75% e inflação de 4,63%: (1,1375 ÷ 1,0463) − 1 = 0,0872, ou 8,72% ao ano.",
+        exercicio: "Calcule a rentabilidade real aproximada de um investimento de 10% ao ano com inflação de 4%.",
+        gabarito: "Aproximadamente 5,77% ao ano pela fórmula exata: (1,10 ÷ 1,04) − 1 = 0,0577.",
+        fontes: "BCB — Notas de política monetária (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 4 — Segurança e proteção do patrimônio */
+      {
+        modulo: 4, numero: 26, pergunta: "O que é risco de crédito?",
+        conceito: "Risco de crédito é a possibilidade de o emissor de um título não pagar o valor prometido ao investidor.",
+        explicacao: "Quando você compra um CDB, o banco emissor é o devedor. Se ele quebrar, você pode não receber de volta o valor investido, a menos que o produto seja coberto pelo FGC. Títulos públicos têm risco de crédito do governo, considerado muito baixo no Brasil.",
+        fato: "O FGC cobre CDB, LCI, LCA e poupança até R$ 250 mil por CPF e por instituição.",
+        interpretacao: "O risco de crédito é um dos principais critérios para comparar produtos de renda fixa.",
+        hipotese: "Se um banco pequeno oferece um CDB com taxa muito acima do mercado, pode haver maior risco de crédito.",
+        exemplo: "Um CDB de 100% do CDI de um banco sólido tem risco de crédito menor que um CDB de 120% do CDI de um banco com problemas.",
+        exercicio: "O Tesouro Direto tem risco de crédito do governo. Quem é o devedor nesse caso?",
+        gabarito: "O Tesouro Nacional (governo federal).",
+        fontes: "FGC — Regulamento (consulta: 03/12/2026). Tesouro Nacional — Tesouro Direto (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 27, pergunta: "O que é risco de mercado?",
+        conceito: "Risco de mercado é a possibilidade de o preço de um ativo oscilar por mudanças nas condições de mercado, como juros, câmbio ou bolsa.",
+        explicacao: "Títulos prefixados e IPCA+ sofrem marcação a mercado: se as taxas de juros sobem, o preço do título já emitido cai. O risco só se concretiza se o investidor vender antes do vencimento. Se mantiver até o fim, recebe a taxa contratada.",
+        fato: "A marcação a mercado afeta o preço de títulos públicos prefixados e IPCA+ negociados antes do vencimento.",
+        interpretacao: "O risco de mercado não é necessariamente prejuízo: pode ser oportunidade para quem compra títulos mais baratos.",
+        hipotese: "Se a Selic subir, títulos prefixados já emitidos tendem a perder valor de mercado.",
+        exemplo: "Um Tesouro Prefixado comprado a 10% ao ano pode cair de preço se a taxa de mercado subir para 12% ao ano.",
+        exercicio: "A perda por marcação a mercado se concretiza se o investidor mantiver o título até o vencimento?",
+        gabarito: "Não. Se mantiver até o vencimento, recebe a taxa contratada, salvo risco de crédito.",
+        fontes: "Tesouro Nacional — Marcação a mercado (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 28, pergunta: "O que é risco de liquidez?",
+        conceito: "Risco de liquidez é a dificuldade de vender um ativo rapidamente por um preço justo.",
+        explicacao: "Alguns investimentos têm liquidez diária (Tesouro Selic, CDB de liquidez diária). Outros só podem ser resgatados no vencimento ou após um período de carência. Se você precisar do dinheiro antes, pode não conseguir ou pode vender com deságio.",
+        fato: "LCI e LCA geralmente têm carência, o que limita a liquidez antes do prazo.",
+        interpretacao: "A reserva de emergência deve ficar em ativos com alta liquidez, não em produtos com carência longa.",
+        hipotese: "Se o investidor coloca a reserva de emergência em LCI com carência de 90 dias, pode ter dificuldade em uma emergência.",
+        exemplo: "Um CDB de liquidez diária permite resgate a qualquer momento. Uma LCI com carência de 90 dias só libera o dinheiro após esse prazo.",
+        exercicio: "Qual é o risco de manter a reserva de emergência em um título com vencimento em 2 anos?",
+        gabarito: "Risco de liquidez: pode não ser possível resgatar antes do vencimento sem perdas.",
+        fontes: "BCB — Educação financeira (consulta: 03/12/2026). FGC — Produtos cobertos (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 29, pergunta: "O que é o Fundo Garantidor de Créditos (FGC)?",
+        conceito: "O FGC é uma entidade privada que garante a devolução de recursos em caso de quebra de instituições financeiras, até certos limites.",
+        explicacao: "O FGC funciona como um seguro para depositantes e investidores de produtos bancários elegíveis. Ele não cobre títulos públicos, ações, fundos ou debêntures. A garantia é limitada por CPF e por instituição, além de um teto global por período.",
+        fato: "O limite ordinário é de R$ 250 mil por CPF/CNPJ e por instituição ou conglomerado financeiro, com teto global de R$ 1 milhão a cada quatro anos.",
+        interpretacao: "O FGC aumenta a segurança de CDBs, LCIs e LCAs, mas não elimina o risco de crédito acima dos limites.",
+        hipotese: "Se o investidor tem R$ 300 mil em CDB de um único banco, apenas R$ 250 mil estão cobertos pelo FGC.",
+        exemplo: "R$ 200 mil em CDB de um banco coberto pelo FGC estão integralmente protegidos, desde que o investidor não tenha outros valores na mesma instituição que ultrapassem o limite.",
+        exercicio: "O FGC cobre aplicações em Tesouro Direto?",
+        gabarito: "Não. O FGC não cobre títulos públicos.",
+        fontes: "FGC — Site oficial (consulta: 03/12/2026). STJ — Decisões sobre limites do FGC (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 30, pergunta: "Quais investimentos são cobertos pelo FGC?",
+        conceito: "São cobertos pelo FGC: depósitos à vista, poupança, CDB, RDB, LCI, LCA e LCD.",
+        explicacao: "Esses produtos têm em comum o fato de serem emitidos por instituições financeiras e representarem promessa de pagamento de juros ou correção monetária. A cobertura vale para pessoa física e jurídica, dentro dos limites regulamentares.",
+        fato: "O FGC cobre CDB, RDB, LCI, LCA, LCD, poupança e depósitos à vista.",
+        interpretacao: "Produtos cobertos pelo FGC são uma opção para quem busca segurança adicional no início.",
+        hipotese: "Se um banco emissor de CDB quebra, o FGC aciona a garantia até R$ 250 mil por CPF.",
+        exemplo: "Uma LCI de R$ 100 mil está coberta pelo FGC, assim como um CDB de mesmo valor na mesma instituição, dentro do limite global.",
+        exercicio: "A poupança é coberta pelo FGC?",
+        gabarito: "Sim.",
+        fontes: "FGC — Produtos cobertos (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 31, pergunta: "Quais investimentos não são cobertos pelo FGC?",
+        conceito: "Não são cobertos pelo FGC: títulos públicos (Tesouro Direto), ações, fundos de investimento, debêntures e COE.",
+        explicacao: "Esses ativos têm outros mecanismos de proteção ou riscos diferentes. Títulos públicos têm garantia soberana. Ações e fundos não têm garantia de principal. Debêntures têm risco de crédito da empresa emissora.",
+        fato: "O FGC não cobre Tesouro Direto, ações, fundos, debêntures e COE.",
+        interpretacao: "O investidor não deve confundir “produto sem FGC” com “produto inseguro”: são naturezas de risco diferentes.",
+        hipotese: "Se uma debênture de empresa quebra, o FGC não cobre; o investidor pode perder parte ou todo o capital.",
+        exemplo: "Um fundo de renda fixa não tem cobertura do FGC, mas pode ter regras próprias de diversificação e liquidez.",
+        exercicio: "O Tesouro Selic é coberto pelo FGC?",
+        gabarito: "Não. Títulos públicos não são cobertos pelo FGC.",
+        fontes: "FGC — Regulamento (consulta: 03/12/2026). Tesouro Nacional — Garantia soberana (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 32, pergunta: "Qual é o limite de garantia do FGC por CPF e instituição?",
+        conceito: "O limite ordinário é de R$ 250 mil por CPF/CNPJ e por instituição ou conglomerado financeiro. Há também um teto global de R$ 1 milhão a cada quatro anos.",
+        explicacao: "O limite por instituição vale para o conjunto de produtos elegíveis na mesma instituição ou conglomerado. O teto global de R$ 1 milhão considera todas as instituições em um período de quatro anos, contado a partir do primeiro evento de intervenção ou liquidação.",
+        fato: "O STJ reafirmou em 2026 que o limite é de R$ 250 mil por instituição e CPF, com teto global de R$ 1 milhão a cada quatro anos.",
+        interpretacao: "Para valores acima de R$ 250 mil, o investidor pode diversificar entre instituições diferentes para ampliar a cobertura.",
+        hipotese: "Se o investidor tem R$ 500 mil em CDB de um único banco, R$ 250 mil ficam descobertos pelo FGC.",
+        exemplo: "R$ 250 mil em CDB do Banco A e R$ 250 mil em CDB do Banco B estão integralmente cobertos, desde que o teto global de R$ 1 milhão não seja ultrapassado.",
+        exercicio: "Qual é o limite de cobertura do FGC por CPF e por instituição?",
+        gabarito: "R$ 250 mil por CPF/CNPJ e por instituição ou conglomerado financeiro.",
+        fontes: "FGC — Limites de garantia (consulta: 03/12/2026). STJ — Decisão de 2026 sobre limites do FGC (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 4, numero: 33, pergunta: "O que acontece quando um banco quebra?",
+        conceito: "Quando um banco quebra, o BCB pode intervir, liquidar ou transferir os ativos. O FGC aciona a garantia para os credores elegíveis, até os limites.",
+        explicacao: "O processo pode levar tempo. O FGC paga os valores cobertos após a conclusão dos procedimentos. Produtos não cobertos, como ações e debêntures, não têm essa proteção. O investidor deve guardar os comprovantes e acompanhar os comunicados oficiais.",
+        fato: "Em 2026, o FGC recebeu mais de 500 mil pedidos de ressarcimento relacionados à crise do Banco Master.",
+        interpretacao: "A quebra de um banco reforça a importância de diversificar emissores e conhecer os limites do FGC.",
+        hipotese: "Se o investidor tem valores acima do limite do FGC em um banco que quebrou, pode perder a diferença.",
+        exemplo: "Um investidor com R$ 300 mil em CDB de um banco liquidado tem cobertura de R$ 250 mil pelo FGC e fica com R$ 50 mil como credor não garantido.",
+        exercicio: "O FGC cobre imediatamente no momento da quebra do banco?",
+        gabarito: "Não necessariamente. O pagamento depende dos procedimentos de intervenção ou liquidação e dos prazos do FGC.",
+        fontes: "FGC — Comunicados 2026 (consulta: 03/12/2026). BCB — Regime de intervenção e liquidação (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 5 — Renda fixa */
+      {
+        modulo: 5, numero: 34, pergunta: "O que é renda fixa?",
+        conceito: "Renda fixa é uma classe de investimentos em que a forma de remuneração é conhecida no momento da aplicação ou segue um índice definido.",
+        explicacao: "Na renda fixa, o investidor empresta dinheiro a um emissor (governo, banco ou empresa) e recebe juros ou correção monetária em troca. Os produtos mais comuns para iniciantes são Tesouro Direto, CDB, LCI e LCA.",
+        fato: "A renda fixa é a classe mais acessível ao investidor pessoa física no Brasil.",
+        interpretacao: "Renda fixa não significa “rendimento garantido”: há riscos de crédito, mercado e liquidez.",
+        hipotese: "Se o emissor quebra e o produto não tem FGC, o investidor pode perder o capital.",
+        exemplo: "Um CDB que paga 100% do CDI é um investimento de renda fixa pós-fixado.",
+        exercicio: "Renda fixa garante que o investidor nunca terá prejuízo?",
+        gabarito: "Não. Há riscos de crédito, mercado e liquidez.",
+        fontes: "BCB — Caderno de Educação Financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 35, pergunta: "Qual é a diferença entre investimentos prefixados, pós-fixados e híbridos?",
+        conceito: "Prefixado: taxa fixa conhecida no momento da aplicação. Pós-fixado: rendimento atrelado a um índice (CDI, Selic). Híbrido: combina taxa fixa com correção monetária (IPCA+).",
+        explicacao: "No prefixado, você sabe exatamente quanto vai receber se levar até o vencimento. No pós-fixado, o rendimento acompanha a taxa de mercado. No híbrido, há uma parte fixa e uma parte variável pela inflação.",
+        fato: "O Tesouro Prefixado paga taxa fixa; o Tesouro Selic é pós-fixado; o Tesouro IPCA+ é híbrido.",
+        interpretacao: "A escolha depende do objetivo e da expectativa sobre juros e inflação, sem recomendação de qual é melhor.",
+        hipotese: "Se a Selic cair, o pós-fixado rende menos; se subir, rende mais.",
+        exemplo: "Um CDB de 100% do CDI é pós-fixado. Um Tesouro Prefixado de 14% ao ano é prefixado. Um Tesouro IPCA+ 7% ao ano é híbrido.",
+        exercicio: "O Tesouro IPCA+ é prefixado, pós-fixado ou híbrido?",
+        gabarito: "Híbrido, porque paga uma taxa fixa mais a variação da inflação.",
+        fontes: "Tesouro Nacional — Tipos de títulos (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 36, pergunta: "Como funciona o Tesouro Selic?",
+        conceito: "O Tesouro Selic é um título público pós-fixado que rende próximo da taxa Selic e tem liquidez diária.",
+        explicacao: "É considerado o título mais conservador do Tesouro Direto, porque tem baixa oscilação de preço e permite resgate a qualquer momento. É muito usado para reserva de emergência.",
+        fato: "Em 2026, o Tesouro Selic entregou rentabilidade bruta aproximada de 13,90% ao ano, com spread negativo em relação à Selic.",
+        interpretacao: "O Tesouro Selic não é isento de IR: o rendimento segue a tabela regressiva.",
+        hipotese: "Se a Selic cair, o Tesouro Selic tende a render menos no futuro.",
+        exemplo: "R$ 1.000 no Tesouro Selic por 12 meses, com rendimento líquido de aproximadamente R$ 1.115,06, considerando IR de 17,5%.",
+        exercicio: "O Tesouro Selic tem liquidez diária?",
+        gabarito: "Sim.",
+        fontes: "Tesouro Nacional — Tesouro Selic (consulta: 03/12/2026). Renova Invest — Simulação Tesouro Selic 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 37, pergunta: "Como funciona o Tesouro Prefixado?",
+        conceito: "O Tesouro Prefixado é um título público com taxa fixa conhecida no momento da compra.",
+        explicacao: "Se o investidor levar o título até o vencimento, recebe exatamente a taxa contratada. Se vender antes, o preço pode variar conforme as taxas de mercado, gerando ganho ou perda por marcação a mercado.",
+        fato: "Em novembro de 2026, o Tesouro Prefixado com vencimento em 2032 pagava taxas em torno de 14,82% ao ano.",
+        interpretacao: "O prefixado é mais indicado para quem pode esperar o vencimento e tem expectativa sobre a trajetória dos juros.",
+        hipotese: "Se os juros de mercado caírem após a compra, o título prefixado se valoriza no mercado secundário.",
+        exemplo: "R$ 1.000 em Tesouro Prefixado a 14,82% ao ano por 6 anos rendem aproximadamente R$ 1.148,20 em juros compostos, antes de impostos.",
+        exercicio: "O Tesouro Prefixado garante a taxa contratada se o investidor vender antes do vencimento?",
+        gabarito: "Não. Antes do vencimento, o preço pode variar e o investidor pode ter ganho ou perda.",
+        fontes: "Tesouro Nacional — Tesouro Prefixado (consulta: 03/12/2026). Valor Investe — Taxas de 26/11/2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 38, pergunta: "Como funciona o Tesouro IPCA+?",
+        conceito: "O Tesouro IPCA+ é um título híbrido que paga uma taxa fixa (juro real) mais a variação do IPCA.",
+        explicacao: "Ele protege o poder de compra porque a correção pela inflação é garantida, além de um ganho real. Em troca, tem mais oscilação de preço que o Tesouro Selic.",
+        fato: "Em 2026, o Tesouro IPCA+ pagava juro real entre 7% e mais de 8% ao ano, dependendo do vencimento.",
+        interpretacao: "É um título voltado para objetivos de longo prazo, como aposentadoria.",
+        hipotese: "Se a inflação subir, a parte indexada do IPCA+ aumenta, mas o preço do título pode cair se os juros reais de mercado subirem.",
+        exemplo: "R$ 1.000 em Tesouro IPCA+ 7% ao ano por 10 anos, com IPCA médio de 4% ao ano, acumulam aproximadamente R$ 2.959,00 no período, antes de impostos.",
+        exercicio: "O Tesouro IPCA+ protege o poder de compra?",
+        gabarito: "Sim, porque a remuneração inclui a variação da inflação (IPCA).",
+        fontes: "Tesouro Nacional — Tesouro IPCA+ (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 39, pergunta: "O que é CDB?",
+        conceito: "CDB (Certificado de Depósito Bancário) é um título de renda fixa emitido por bancos para captar recursos.",
+        explicacao: "Ao comprar um CDB, o investidor empresta dinheiro ao banco e recebe juros. Pode ser prefixado, pós-fixado (CDI) ou híbrido (IPCA+). É coberto pelo FGC até R$ 250 mil por CPF e por instituição.",
+        fato: "CDBs de 100% do CDI renderam aproximadamente R$ 1.114,68 líquidos em 12 meses sobre R$ 1.000, com CDI a 13,65% ao ano e IR de 17,5%.",
+        interpretacao: "O CDB é um dos produtos mais simples para o iniciante, mas exige atenção ao emissor e à liquidez.",
+        hipotese: "Se o banco emissor quebrar, o FGC cobre o CDB até o limite.",
+        exemplo: "R$ 1.000 em CDB de 100% do CDI por 12 meses, com CDI a 13,65%, rendem aproximadamente R$ 136,50 brutos e R$ 112,61 líquidos de IR.",
+        exercicio: "Quem emite CDB?",
+        gabarito: "Bancos.",
+        fontes: "B3 — CDB (consulta: 03/12/2026). FGC — Cobertura de CDB (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 40, pergunta: "O que são LCI e LCA?",
+        conceito: "LCI (Letra de Crédito Imobiliário) e LCA (Letra de Crédito do Agronegócio) são títulos de renda fixa emitidos por bancos para financiar os setores imobiliário e agropecuário.",
+        explicacao: "Para pessoa física, os rendimentos são isentos de Imposto de Renda. Em troca, geralmente têm carência e liquidez menor que CDBs. São cobertas pelo FGC até os mesmos limites.",
+        fato: "A isenção de IR para LCI e LCA permanece em 2026, após o arquivamento da MP 1.303/2025.",
+        interpretacao: "A isenção pode tornar a LCI/LCA atraente em comparação com CDBs, mas é preciso comparar a taxa e a liquidez.",
+        hipotese: "Se a LCI paga 90% do CDI isenta de IR, pode ser mais vantajosa que um CDB de 100% do CDI tributado, dependendo do prazo.",
+        exemplo: "R$ 1.000 em LCI de 90% do CDI por 12 meses, com CDI a 13,65%, rendem aproximadamente R$ 122,85 líquidos, sem IR.",
+        exercicio: "LCI e LCA são isentas de IR para pessoa física em 2026?",
+        gabarito: "Sim, a isenção permanece vigente.",
+        fontes: "B3 — LCI e LCA (consulta: 03/12/2026). InfoMoney — MP 1.303 não passou (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 41, pergunta: "Qual é a diferença entre CDB, LCI, LCA e Tesouro Direto?",
+        conceito: "CDB, LCI e LCA são emitidos por bancos e cobertos pelo FGC. Tesouro Direto é emitido pelo governo e não tem cobertura do FGC, mas tem garantia soberana.",
+        explicacao: "CDB é tributado pelo IR; LCI e LCA são isentas para pessoa física. Tesouro Direto tem liquidez diária em alguns títulos e é considerado o investimento de menor risco de crédito no país.",
+        fato: "O Tesouro Selic tem liquidez diária; CDBs podem ou não ter liquidez diária; LCI e LCA geralmente têm carência.",
+        interpretacao: "A comparação deve considerar risco, liquidez, tributação e rentabilidade, não apenas a taxa.",
+        hipotese: "Se o investidor precisa de liquidez diária, o Tesouro Selic pode ser mais adequado que uma LCI com carência.",
+        exemplo: "R$ 1.000 no Tesouro Selic rendem cerca de R$ 115,06 líquidos em 12 meses. R$ 1.000 em LCI de 90% do CDI rendem cerca de R$ 122,85 isentos. A diferença depende da taxa e do prazo.",
+        exercicio: "Qual desses produtos não é coberto pelo FGC?",
+        gabarito: "Tesouro Direto.",
+        fontes: "Tesouro Nacional — Tesouro Direto (consulta: 03/12/2026). FGC — Produtos cobertos (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 42, pergunta: "Como calcular a rentabilidade bruta e líquida de um investimento?",
+        conceito: "Rentabilidade bruta é o rendimento antes de impostos e taxas. Rentabilidade líquida é o que o investidor recebe após descontar IR, IOF e taxas.",
+        explicacao: "Para calcular a líquida, é preciso saber o prazo (tabela regressiva do IR), se há IOF (resgate em até 30 dias) e taxas de custódia ou administração. O cálculo deve ser feito passo a passo.",
+        fato: "A tabela regressiva do IR vai de 22,5% (até 180 dias) a 15% (acima de 720 dias).",
+        interpretacao: "Comparar investimentos pela rentabilidade bruta pode levar a conclusões erradas; o correto é comparar a líquida.",
+        hipotese: "Se um CDB paga 110% do CDI e uma LCI paga 90% do CDI, a LCI pode ser mais vantajosa após o IR, dependendo do prazo.",
+        exemplo: "CDB de 100% do CDI, R$ 1.000, 12 meses, CDI 13,65%: bruto R$ 136,50; IR 17,5% = R$ 23,89; líquido R$ 112,61.",
+        exercicio: "O que é rentabilidade líquida?",
+        gabarito: "É o rendimento após descontar impostos e taxas.",
+        fontes: "Receita Federal — Tabela regressiva do IR (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 43, pergunta: "O que é liquidez diária?",
+        conceito: "Liquidez diária é a possibilidade de resgatar o investimento a qualquer momento, sem carência.",
+        explicacao: "Produtos com liquidez diária permitem que o investidor retire o dinheiro em qualquer dia útil. Isso é essencial para a reserva de emergência. Tesouro Selic e alguns CDBs têm liquidez diária.",
+        fato: "O Tesouro Selic tem liquidez diária, conforme regras do Tesouro Direto.",
+        interpretacao: "Liquidez diária não significa ausência de risco: o preço pode variar em títulos prefixados, mas no Tesouro Selic a oscilação é mínima.",
+        hipotese: "Se o investidor precisa do dinheiro em uma emergência, um produto sem liquidez diária pode não atender.",
+        exemplo: "Um CDB de liquidez diária permite resgate no mesmo dia ou em D+1, dependendo da corretora. Uma LCI com carência de 90 dias não permite.",
+        exercicio: "Qual a importância da liquidez diária para a reserva de emergência?",
+        gabarito: "Permite acesso rápido ao dinheiro em imprevistos, sem depender do vencimento.",
+        fontes: "Tesouro Nacional — Liquidez (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 44, pergunta: "O que é carência?",
+        conceito: "Carência é o período mínimo que o investidor precisa manter o dinheiro aplicado antes de poder resgatar.",
+        explicacao: "LCI e LCA costumam ter carência. Se o investidor resgatar antes, pode perder o rendimento ou não conseguir resgatar. A carência é diferente do vencimento: o vencimento é o prazo final do título; a carência é o prazo mínimo de permanência.",
+        fato: "LCIs e LCAs geralmente têm carência de 90 dias, mas os prazos variam conforme o emissor.",
+        interpretacao: "A carência deve ser considerada antes de investir, especialmente para quem pode precisar do dinheiro.",
+        hipotese: "Se o investidor coloca a reserva de emergência em LCI com carência de 90 dias, pode ficar sem acesso ao dinheiro nesse período.",
+        exemplo: "Uma LCI com carência de 90 dias só permite resgate após esse prazo. Antes disso, o dinheiro fica bloqueado.",
+        exercicio: "Carência e vencimento são a mesma coisa?",
+        gabarito: "Não. Carência é o prazo mínimo de permanência; vencimento é o prazo final do título.",
+        fontes: "FGC — Regulamento (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 45, pergunta: "O que é vencimento?",
+        conceito: "Vencimento é a data em que o título expira e o emissor deve pagar o valor principal e os juros ao investidor.",
+        explicacao: "No vencimento, o investidor recebe o valor contratado, sem marcação a mercado. Antes do vencimento, o preço pode variar. Títulos públicos e CDBs têm datas de vencimento definidas.",
+        fato: "O Tesouro Prefixado 2032 vence em 1º de janeiro de 2032.",
+        interpretacao: "O vencimento é um marco importante para o planejamento: quem pode esperar até lá recebe a taxa contratada.",
+        hipotese: "Se o investidor vender antes do vencimento, está sujeito ao preço de mercado, que pode ser maior ou menor.",
+        exemplo: "Um CDB com vencimento em 2 anos paga a taxa contratada apenas se o investidor mantiver até o fim.",
+        exercicio: "O que acontece no vencimento de um CDB?",
+        gabarito: "O banco paga o valor principal mais os juros contratados, e o investimento é encerrado.",
+        fontes: "B3 — CDB (consulta: 03/12/2026). Tesouro Nacional — Vencimentos (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 5, numero: 46, pergunta: "O que é marcação a mercado?",
+        conceito: "Marcação a mercado é a atualização diária do preço de um título conforme as condições de mercado (juros, inflação, risco).",
+        explicacao: "Quando as taxas de juros sobem, o preço de títulos prefixados e IPCA+ já emitidos cai. Quando as taxas caem, o preço sobe. Essa oscilação só vira perda ou ganho se o investidor vender antes do vencimento.",
+        fato: "Títulos prefixados e IPCA+ sofrem marcação a mercado; Tesouro Selic tem baixa oscilação.",
+        interpretacao: "A marcação a mercado é uma faca de dois gumes: pode gerar oportunidade de compra ou prejuízo para quem vende no momento errado.",
+        hipotese: "Se a Selic subir, um Tesouro Prefixado comprado a 10% pode cair de preço no mercado secundário.",
+        exemplo: "Um título prefixado comprado a 10% ao ano pode ser negociado a um preço menor se a taxa de mercado subir para 12% ao ano.",
+        exercicio: "A marcação a mercado afeta o Tesouro Selic da mesma forma que o Tesouro Prefixado?",
+        gabarito: "Não. O Tesouro Selic tem baixa sensibilidade à marcação a mercado.",
+        fontes: "Tesouro Nacional — Marcação a mercado (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 6 — Tributação */
+      {
+        modulo: 6, numero: 47, pergunta: "Como funciona a tabela regressiva do Imposto de Renda?",
+        conceito: "A tabela regressiva do IR define alíquotas que diminuem conforme o prazo do investimento: 22,5% até 180 dias; 20% de 181 a 360 dias; 17,5% de 361 a 720 dias; 15% acima de 720 dias.",
+        explicacao: "Quanto mais tempo o dinheiro fica aplicado, menor o imposto. O IR é retido na fonte no momento do resgate. A tabela vale para CDB, Tesouro Direto, debêntures e outros produtos de renda fixa tributados.",
+        fato: "A tabela regressiva está vigente em 2026, conforme a Lei 11.033/2004 e as regras da Receita Federal.",
+        interpretacao: "Prazos mais longos podem reduzir o imposto, mas é preciso considerar a liquidez e o objetivo.",
+        hipotese: "Se o investidor resgata em 181 dias, a alíquota cai de 22,5% para 20%.",
+        exemplo: "R$ 1.000 de rendimento com IR de 22,5% gera R$ 775 líquidos. Com IR de 15%, gera R$ 850 líquidos.",
+        exercicio: "Qual é a alíquota de IR para um investimento resgatado em 400 dias?",
+        gabarito: "17,5%, porque está na faixa de 361 a 720 dias.",
+        fontes: "Receita Federal — Tabela regressiva do IR (consulta: 03/12/2026). InfoMoney — MP 1.303 não passou (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 6, numero: 48, pergunta: "O que é IOF e quando ele é cobrado?",
+        conceito: "IOF é o Imposto sobre Operações Financeiras. Na renda fixa, incide apenas em resgates até o 30º dia após a aplicação.",
+        explicacao: "A alíquota do IOF é regressiva: começa em 96% do rendimento no 1º dia e cai para 0% no 30º dia. Após 30 dias, não há mais IOF. O objetivo é desestimular o resgate muito rápido.",
+        fato: "O IOF incide apenas nos primeiros 30 dias; a alíquota vai de 96% a 0%.",
+        interpretacao: "Para evitar IOF, o investidor não deve resgatar antes de 30 dias, a menos que seja necessário.",
+        hipotese: "Se o resgate ocorre no 15º dia, o IOF ainda consome parte do rendimento.",
+        exemplo: "Rendimento de R$ 100 no 10º dia: o IOF pode consumir parte desse valor, dependendo da alíquota do dia.",
+        exercicio: "O IOF é cobrado em resgates após 30 dias?",
+        gabarito: "Não. Após 30 dias, a alíquota é 0%.",
+        fontes: "Receita Federal — IOF (consulta: 03/12/2026). B3 — Como declarar Tesouro Direto (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 6, numero: 49, pergunta: "Como calcular o Imposto de Renda sobre CDB e Tesouro Direto?",
+        conceito: "O IR incide sobre o rendimento, não sobre o valor principal. A alíquota depende do prazo, conforme a tabela regressiva.",
+        explicacao: "O cálculo é: IR = rendimento × alíquota. O valor líquido é o rendimento menos o IR. O imposto é retido na fonte, então o investidor recebe o valor já líquido no resgate.",
+        fato: "O IR sobre CDB e Tesouro Direto é retido na fonte; o investidor não precisa emitir DARF para esses produtos.",
+        interpretacao: "Para comparar CDB e LCI, é preciso calcular o valor líquido de cada um, considerando a isenção da LCI.",
+        hipotese: "Se o rendimento é R$ 1.000 e a alíquota é 15%, o IR é R$ 150 e o líquido é R$ 850.",
+        exemplo: "CDB de R$ 1.000, rendimento bruto de R$ 136,50, IR de 17,5% = R$ 23,89. Líquido: R$ 112,61.",
+        exercicio: "O IR sobre CDB é pago pelo investidor via DARF?",
+        gabarito: "Não. É retido na fonte pela instituição financeira.",
+        fontes: "Receita Federal — Tributação de renda fixa (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 6, numero: 50, pergunta: "Como funciona a tributação de LCI e LCA?",
+        conceito: "LCI e LCA são isentas de Imposto de Renda para pessoa física no Brasil.",
+        explicacao: "A isenção vale para os rendimentos. O investidor não paga IR sobre os juros recebidos. No entanto, os valores devem ser declarados no IRPF na ficha “Bens e Direitos”, código 03 (Títulos isentos de tributação).",
+        fato: "A isenção de IR para LCI e LCA permanece em 2026, após a MP 1.303/2025 não ter sido convertida em lei.",
+        interpretacao: "A isenção pode compensar uma taxa menor em relação a CDBs tributados, dependendo do prazo e da alíquota.",
+        hipotese: "Se a LCI paga 90% do CDI e o CDB paga 100% do CDI, a LCI pode ser mais vantajosa no longo prazo pela isenção.",
+        exemplo: "LCI de R$ 1.000 a 90% do CDI, com CDI a 13,65%, rende cerca de R$ 122,85 isentos. CDB de 100% do CDI rende R$ 112,61 líquidos. A LCI foi mais vantajosa no exemplo.",
+        exercicio: "LCI e LCA precisam ser declaradas no IRPF mesmo sendo isentas?",
+        gabarito: "Sim. A isenção é sobre o rendimento, mas o saldo deve ser declarado em “Bens e Direitos”, código 03.",
+        fontes: "B3 — Como declarar LCI e LCA (consulta: 03/12/2026). InfoMoney — MP 1.303 não passou (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 6, numero: 51, pergunta: "Como funciona a declaração anual dos investimentos no Imposto de Renda?",
+        conceito: "Na declaração anual, o investidor deve informar os saldos e os rendimentos de cada investimento, conforme o tipo de tributação.",
+        explicacao: "CDB e Tesouro Direto entram na ficha “Rendimentos sujeitos à tributação exclusiva/definitiva”. LCI e LCA entram em “Bens e Direitos”, código 03. É importante ter o informe de rendimentos da instituição financeira para preencher corretamente.",
+        fato: "LCI e LCA devem ser declaradas no código 03 — Títulos isentos de tributação.",
+        interpretacao: "A declaração correta evita malha fina e garante que o investidor comprove a origem dos recursos.",
+        hipotese: "Se o investidor omitir LCI e LCA, pode receber intimação da Receita Federal.",
+        exemplo: "Saldo de R$ 10.000 em LCI em 31/12/2026 deve ser informado em “Bens e Direitos”, código 03, com o CNPJ do banco emissor.",
+        exercicio: "Em qual ficha da declaração entram os rendimentos de CDB?",
+        gabarito: "Rendimentos sujeitos à tributação exclusiva/definitiva.",
+        fontes: "Receita Federal — Perguntas e respostas IRPF 2026 (consulta: 03/12/2026). B3 — Declaração de investimentos (consulta: 03/12/2026)."
+      },
+
+      /* MÓDULO 7 — Matemática financeira e gestão patrimonial */
+      {
+        modulo: 7, numero: 52, pergunta: "O que são juros simples?",
+        conceito: "Juros simples são calculados apenas sobre o capital inicial, sem incidir sobre os juros acumulados.",
+        explicacao: "A fórmula é J = C × i × t. Os juros simples crescem de forma linear. São menos comuns em investimentos de longo prazo, mas aparecem em algumas operações de curto prazo e em dívidas.",
+        fato: "Juros simples não são a regra na maioria dos investimentos de renda fixa, que usam juros compostos.",
+        interpretacao: "Entender a diferença entre juros simples e compostos é fundamental para comparar investimentos.",
+        hipotese: "Se um investimento rende 1% ao mês a juros simples, em 12 meses o rendimento total é 12%, não 12,68%.",
+        exemplo: "R$ 1.000 a 1% ao mês por 12 meses a juros simples: J = 1.000 × 0,01 × 12 = R$ 120. Total: R$ 1.120.",
+        exercicio: "Qual é o rendimento de R$ 1.000 a 1% ao mês por 6 meses a juros simples?",
+        gabarito: "R$ 60.",
+        fontes: "BCB — Matemática financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 53, pergunta: "O que são juros compostos?",
+        conceito: "Juros compostos incidem sobre o capital inicial e também sobre os juros acumulados. São os “juros sobre juros”.",
+        explicacao: "A fórmula é M = C × (1 + i)^t. Eles crescem de forma exponencial e são a base da maioria dos investimentos de renda fixa. No longo prazo, a diferença em relação aos juros simples é significativa.",
+        fato: "A maioria dos investimentos de renda fixa no Brasil usa juros compostos.",
+        interpretacao: "O tempo é o principal aliado dos juros compostos: quanto mais cedo começar, maior o efeito.",
+        hipotese: "Se o investidor começa a investir 10 anos antes, o montante final pode ser muito maior, mesmo com aportes menores.",
+        exemplo: "R$ 1.000 a 1% ao mês por 12 meses: M = 1.000 × (1,01)^12 = R$ 1.126,83. Rendimento de R$ 126,83, contra R$ 120 a juros simples.",
+        exercicio: "Qual é o montante de R$ 1.000 a 1% ao mês por 12 meses a juros compostos?",
+        gabarito: "R$ 1.126,83.",
+        fontes: "BCB — Matemática financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 54, pergunta: "Qual é a diferença entre rentabilidade acumulada e anualizada?",
+        conceito: "Rentabilidade acumulada é o ganho total no período. Rentabilidade anualizada é o ganho equivalente por ano, padronizado para comparação.",
+        explicacao: "Se um investimento rendeu 20% em 2 anos, a rentabilidade acumulada é 20%, mas a anualizada é aproximadamente 9,54% ao ano, porque (1,20)^(1/2) − 1 = 0,0954. A anualizada permite comparar investimentos de prazos diferentes.",
+        fato: "A anualização usa a raiz enésima do fator acumulado.",
+        interpretacao: "Comparar rentabilidades acumuladas de prazos diferentes é enganoso; o correto é comparar as anualizadas.",
+        hipotese: "Se um investimento rendeu 30% em 3 anos, a anualizada é cerca de 9,14% ao ano.",
+        exemplo: "Rentabilidade acumulada de 20% em 2 anos: (1,20)^(1/2) − 1 = 9,54% ao ano.",
+        exercicio: "Por que a rentabilidade anualizada é mais adequada para comparar investimentos?",
+        gabarito: "Porque padroniza o prazo, permitindo comparação justa entre investimentos de durações diferentes.",
+        fontes: "BCB — Notas técnicas (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 55, pergunta: "Como calcular a rentabilidade real de um investimento?",
+        conceito: "Rentabilidade real = [(1 + nominal) ÷ (1 + inflação)] − 1.",
+        explicacao: "A fórmula desconta a inflação do rendimento nominal. A subtração simples (nominal − inflação) é uma aproximação; a fórmula exata é mais precisa. A rentabilidade real mostra o ganho efetivo em poder de compra.",
+        fato: "Com nominal de 13,75% e IPCA de 4,63%, a rentabilidade real exata é 8,72% ao ano.",
+        interpretacao: "O investidor deve buscar rentabilidade real positiva para preservar e ampliar patrimônio.",
+        hipotese: "Se a inflação subir para 6% e o nominal ficar em 10%, a rentabilidade real cai para cerca de 3,77%.",
+        exemplo: "Nominal de 13,75%, inflação de 4,63%: (1,1375 ÷ 1,0463) − 1 = 0,0872 = 8,72% ao ano.",
+        exercicio: "Calcule a rentabilidade real de um investimento de 8% ao ano com inflação de 3%.",
+        gabarito: "Aproximadamente 4,85% ao ano: (1,08 ÷ 1,03) − 1 = 0,0485.",
+        fontes: "BCB — Relatório de Política Monetária (consulta: 03/12/2026). IBGE — IPCA outubro 2026 (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 56, pergunta: "O que é diversificação?",
+        conceito: "Diversificação é distribuir os recursos entre diferentes ativos, emissores, prazos e classes para reduzir o risco total da carteira.",
+        explicacao: "Não colocar todo o dinheiro em um único CDB, banco ou produto. A diversificação não elimina o risco, mas reduz o impacto de um problema isolado. Para o iniciante, começa com a divisão entre reserva de emergência e objetivos de médio e longo prazo.",
+        fato: "A diversificação é um princípio básico de gestão de riscos e aparece nas recomendações de órgãos reguladores.",
+        interpretacao: "Diversificar não significa comprar muitos produtos parecidos, mas sim combinar riscos diferentes.",
+        hipotese: "Se um banco quebra e o investidor tem todo o dinheiro nele, o impacto é muito maior do que se tivesse diversificado entre emissores.",
+        exemplo: "Dividir R$ 10 mil entre Tesouro Selic (liquidez), CDB de outro banco (FGC) e LCI (isenção) reduz a concentração em um único emissor.",
+        exercicio: "Diversificação elimina totalmente o risco?",
+        gabarito: "Não. Ela reduz o risco, mas não elimina.",
+        fontes: "BCB — Educação financeira (consulta: 03/12/2026). CVM — Guia do investidor (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 57, pergunta: "Qual é a relação entre risco e retorno?",
+        conceito: "Em geral, investimentos com maior potencial de retorno envolvem maior risco. Não há retorno alto sem risco correspondente.",
+        explicacao: "A relação não é uma regra matemática perfeita, mas uma tendência do mercado. Produtos com garantia do FGC ou do governo tendem a ter retorno menor que ativos de maior risco. O investidor deve avaliar se o retorno esperado compensa o risco que está disposto a assumir.",
+        fato: "Títulos públicos têm risco de crédito muito baixo e, por isso, costumam pagar menos que CDBs de bancos menores.",
+        interpretacao: "A busca por retorno alto sem risco é uma armadilha comum entre iniciantes.",
+        hipotese: "Se um produto promete retorno muito acima do mercado com “risco zero”, provavelmente há risco oculto ou irregularidade.",
+        exemplo: "Um CDB de banco pequeno paga mais que o Tesouro Selic porque o risco de crédito é maior.",
+        exercicio: "O que significa a relação risco-retorno?",
+        gabarito: "Significa que, em geral, maiores retornos esperados vêm acompanhados de maiores riscos.",
+        fontes: "CVM — Guia do investidor (consulta: 03/12/2026). BCB — Educação financeira (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 58, pergunta: "O que é alocação de ativos?",
+        conceito: "Alocação de ativos é a distribuição do patrimônio entre diferentes classes (renda fixa, renda variável, liquidez) conforme objetivos e perfil de risco.",
+        explicacao: "A alocação define quanto vai para cada tipo de investimento. Não existe alocação universal: ela depende do horizonte, da necessidade de liquidez e da tolerância a riscos. Para o iniciante, a prioridade costuma ser a reserva de emergência e a compreensão dos produtos.",
+        fato: "A alocação é uma decisão estratégica que influencia mais o resultado de longo prazo do que a escolha de um produto isolado.",
+        interpretacao: "O investidor deve definir a alocação antes de escolher os produtos específicos.",
+        hipotese: "Se o investidor precisa do dinheiro em 6 meses, uma alocação com alta concentração em títulos prefixados longos pode ser inadequada.",
+        exemplo: "Uma alocação possível para iniciante: reserva de emergência em Tesouro Selic; objetivos de médio prazo em CDB; objetivos longos em Tesouro IPCA+.",
+        exercicio: "O que é alocação de ativos?",
+        gabarito: "É a distribuição do patrimônio entre diferentes classes de investimento.",
+        fontes: "CVM — Guia do investidor (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 59, pergunta: "Como funciona a reserva de emergência?",
+        conceito: "Reserva de emergência é um valor guardado para cobrir imprevistos, equivalente a 3 a 6 meses de despesas essenciais para renda estável, ou 6 a 12 meses para renda variável.",
+        explicacao: "A reserva deve ficar em investimentos de alta liquidez e baixo risco, como Tesouro Selic ou CDB de liquidez diária. O objetivo não é maximizar rentabilidade, mas garantir acesso rápido ao dinheiro em situações imprevistas.",
+        fato: "Para despesas essenciais de R$ 3 mil por mês, a reserva fica entre R$ 9 mil e R$ 18 mil para renda estável, podendo chegar a R$ 36 mil para autônomos.",
+        interpretacao: "A reserva de emergência é o primeiro passo antes de investir em produtos de maior risco ou prazo.",
+        hipotese: "Se o investidor não tem reserva e precisa resgatar um título prefixado no momento errado, pode ter prejuízo.",
+        exemplo: "Despesas essenciais de R$ 4 mil por mês: reserva de 6 meses = R$ 24 mil.",
+        exercicio: "Qual é o tamanho recomendado da reserva de emergência para renda variável?",
+        gabarito: "De 6 a 12 meses das despesas essenciais.",
+        fontes: "Itaú — Reserva de emergência (consulta: 03/12/2026). Planejar — Recomendações de reserva (consulta: 03/12/2026)."
+      },
+      {
+        modulo: 7, numero: 60, pergunta: "Como comparar dois investimentos considerando rentabilidade, risco, liquidez e tributação?",
+        conceito: "A comparação deve usar quatro critérios: rentabilidade líquida esperada, risco (crédito, mercado, liquidez), liquidez (prazo de resgate) e tributação (IR, IOF, isenções).",
+        explicacao: "Não basta comparar a taxa bruta. É preciso calcular o rendimento líquido, verificar se o produto atende à necessidade de liquidez, avaliar o risco do emissor e considerar a tributação. A comparação deve ser feita com base no objetivo do investidor, sem recomendação de qual é “melhor”.",
+        fato: "CDB, LCI e Tesouro Direto têm estruturas de risco, liquidez e tributação diferentes.",
+        interpretacao: "O investidor deve montar uma matriz de comparação e preencher com dados objetivos.",
+        hipotese: "Se a LCI paga 90% do CDI isenta e o CDB paga 100% do CDI tributado, a LCI pode ser mais vantajosa no longo prazo, mas com menos liquidez.",
+        exemplo: "Matriz: CDB 100% do CDI (rentabilidade líquida R$ 112,61; risco de crédito do banco com FGC; liquidez diária; IR 17,5%) versus LCI 90% do CDI (rentabilidade líquida R$ 122,85; risco de crédito do banco com FGC; carência de 90 dias; isenta de IR).",
+        exercicio: "Quais são os quatro critérios básicos para comparar investimentos?",
+        gabarito: "Rentabilidade, risco, liquidez e tributação.",
+        fontes: "CVM — Guia do investidor (consulta: 03/12/2026). Receita Federal — Tributação (consulta: 03/12/2026). FGC — Cobertura (consulta: 03/12/2026)."
+      }
+    ];
+
+    /* ============================================================
+       APLICAÇÃO
+       Estratégia corrigida: renderiza UMA vez e filtra via CSS,
+       preservando estado aberto, foco e scroll.
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("faqContainer");
+      const buscaInput = document.getElementById("busca");
+      const navButtons = document.querySelectorAll("#modulosNav button");
+      const contador = document.getElementById("contador");
+      const semResultados = document.getElementById("semResultados");
+      const termoMostrado = document.getElementById("termoMostrado");
+      const btnLimpar = document.getElementById("btnLimpar");
+
+      if (!container || !buscaInput) {
+        console.error("Elementos essenciais não encontrados. Verifique o HTML.");
+        return;
+      }
+
+      let moduloAtivo = "todos";
+      let termoBusca = "";
+
+      const nomesModulos = {
+        1: "Fundamentos da economia",
+        2: "Sistema Financeiro Nacional",
+        3: "Inflação e taxas de juros",
+        4: "Segurança e proteção do patrimônio",
+        5: "Renda fixa",
+        6: "Tributação dos investimentos",
+        7: "Matemática financeira e gestão patrimonial"
+      };
+
+      const intervalos = {
+        1: " (1 a 8)",
+        2: " (9 a 14)",
+        3: " (15 a 25)",
+        4: " (26 a 33)",
+        5: " (34 a 46)",
+        6: " (47 a 51)",
+        7: " (52 a 60)"
+      };
+
+      // Normaliza texto: minúsculas e sem acentos
+      const normalizar = (txt) =>
+        String(txt).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      // ---------- Renderização única ----------
+      function renderizarInicial() {
+        let html = "";
+        let moduloAtual = null;
+
+        capitulos.forEach((c) => {
+          if (c.modulo !== moduloAtual) {
+            if (moduloAtual !== null) html += "</section>";
+            html += `
+              <section class="modulo" data-modulo="${c.modulo}">
+                <h2 class="modulo-titulo">Módulo ${c.modulo} — ${nomesModulos[c.modulo]}
+                  <span>Perguntas ${c.numero}${intervalos[c.modulo] || ""}</span>
+                </h2>`;
+            moduloAtual = c.modulo;
+          }
+
+          html += `
+            <details class="faq-item" data-num="${c.numero}" data-modulo="${c.modulo}">
+              <summary>
+                <span class="num">${c.numero}.</span>
+                <span class="pergunta">${c.pergunta}</span>
+                <span class="icone">+</span>
+              </summary>
+              <div class="faq-conteudo">
+                <h4>Conceito</h4>
+                <p>${c.conceito}</p>
+                <h4>Explicação</h4>
+                <p>${c.explicacao}</p>
+                <h4 class="tag-fato">Fato</h4>
+                <p>${c.fato}</p>
+                <h4 class="tag-interpretacao">Interpretação</h4>
+                <p>${c.interpretacao}</p>
+                <h4 class="tag-hipotese">Hipótese</h4>
+                <p>${c.hipotese}</p>
+                <div class="exemplo"><strong>Exemplo educativo:</strong> ${c.exemplo}</div>
+                <div class="exercicio">
+                  <strong>Exercício:</strong> ${c.exercicio}
+                  <div class="gabarito"><strong>Gabarito comentado:</strong> ${c.gabarito}</div>
+                </div>
+                <div class="fontes"><strong>Fontes e data de consulta:</strong> ${c.fontes}</div>
+              </div>
+            </details>`;
+        });
+
+        if (moduloAtual !== null) html += "</section>";
+        container.innerHTML = html;
+
+        // Pré-computa o texto de busca (normalizado) em cada item
+        container.querySelectorAll(".faq-item").forEach((item) => {
+          const num = parseInt(item.dataset.num, 10);
+          const cap = capitulos.find((c) => c.numero === num);
+          if (!cap) return;
+          item.dataset.search = normalizar(
+            `${cap.pergunta} ${cap.conceito} ${cap.explicacao} ${cap.fato} ${cap.interpretacao} ${cap.hipotese} ${cap.exemplo} ${cap.gabarito}`
+          );
+        });
+      }
+
+      // ---------- Filtro por CSS ----------
+      function aplicarFiltros() {
+        const termoNorm = normalizar(termoBusca);
+        let visivel = 0;
+
+        container.querySelectorAll(".faq-item").forEach((item) => {
+          const mod = parseInt(item.dataset.modulo, 10);
+          const pertenceModulo = moduloAtivo === "todos" || mod === Number(moduloAtivo);
+          const correspondeBusca = !termoNorm || item.dataset.search.includes(termoNorm);
+          const mostrar = pertenceModulo && correspondeBusca;
+          item.classList.toggle("oculto", !mostrar);
+          if (mostrar) visivel++;
+        });
+
+        // Esconde seções vazias
+        container.querySelectorAll(".modulo").forEach((sec) => {
+          const visiveisSecao = sec.querySelectorAll(".faq-item:not(.oculto)").length;
+          sec.classList.toggle("oculto", visiveisSecao === 0);
+        });
+
+        // Atualiza contador
+        if (contador) {
+          if (visivel === 0) {
+            contador.textContent = "Nenhuma pergunta encontrada";
+            contador.classList.add("vazio");
+          } else {
+            const plural = visivel === 1 ? "pergunta" : "perguntas";
+            let msg = `${visivel} ${plural}`;
+            if (termoBusca) msg += ` para "${termoBusca}"`;
+            if (moduloAtivo !== "todos") msg += ` em ${nomesModulos[moduloAtivo]}`;
+            contador.textContent = msg;
+            contador.classList.remove("vazio");
+          }
+        }
+
+        // Mensagem de "sem resultados"
+        if (semResultados) {
+          semResultados.classList.toggle("oculto", visivel > 0);
+          if (termoMostrado) {
+            termoMostrado.textContent = termoBusca ? ` para "${termoBusca}"` : "";
+          }
+        }
+      }
+
+      // ---------- Busca (com debounce) ----------
+      let timer;
+      buscaInput.addEventListener("input", (e) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          termoBusca = e.target.value.trim();
+          aplicarFiltros();
+        }, 100);
+      });
+
+      // ---------- Botões de módulo ----------
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navButtons.forEach((b) => b.classList.remove("ativo"));
+          btn.classList.add("ativo");
+          moduloAtivo = btn.dataset.modulo || "todos";
+          aplicarFiltros();
+        });
+      });
+
+      // ---------- Botão limpar busca ----------
+      if (btnLimpar) {
+        btnLimpar.addEventListener("click", () => {
+          buscaInput.value = "";
+          termoBusca = "";
+          aplicarFiltros();
+          buscaInput.focus();
+        });
+      }
+
+      // ---------- Inicialização ----------
+      renderizarInicial();
+      aplicarFiltros();
+    });
+  </script>
+</body>
+</html>
