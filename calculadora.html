@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora · Atlas Finance</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js"></script>
+<style>
+  /* ============================================================
+     RESET + REDE DE SEGURANÇA CONTRA OVERFLOW HORIZONTAL
+     ============================================================ */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;   /* impede QUALQUER scroll horizontal */
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #080d18;
+    color: #e7edf6;
+    padding: 24px 16px;
+    min-height: 100vh;
+  }
+
+  /* ============================================================
+     WRAP
+     ============================================================ */
+  .wrap {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  /* ============================================================
+     GRID — a correção CRÍTICA: min-width:0 em todo filho
+     ============================================================ */
+  .grid {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .grid > * {
+    min-width: 0;      /* ← permite que o filho encolha */
+    max-width: 100%;
+  }
+
+  /* Colunas responsivas */
+  .cols-2   { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+  .cols-2-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); }
+  .cols-kpi { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .grid-2 > * { min-width: 0; }
+
+  /* ============================================================
+     GLASS — contenção de filhos
+     ============================================================ */
+  .glass {
+    background: linear-gradient(145deg, rgba(19,30,48,.96), rgba(13,21,35,.96));
+    border: 1px solid #202c3e;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;   /* ← impede que canvas/tabela vazem */
+  }
+
+  /* ============================================================
+     TIPOGRAFIA
+     ============================================================ */
+  h1, h2, h3 { margin: 0; }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: .04em; color: #fff; }
+  .brand .dot { color: #19c78a; }
+  .sub { font-size: 12px; color: #8b9ab0; margin-top: 4px; }
+
+  /* ============================================================
+     FORMULÁRIO
+     ============================================================ */
+  .label {
+    font-size: 11px;
+    color: #9aa9bd;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .field {
+    background: #0b1321;
+    border: 1px solid #26354a;
+    color: #edf4ff;
+    border-radius: 10px;
+    padding: 11px 12px;
+    width: 100%;
+    max-width: 100%;
+    outline: none;
+    font-size: 16px;           /* 16px evita zoom automático no iOS */
+    font-family: inherit;
+    min-width: 0;
+  }
+  .field:focus {
+    border-color: #19c78a;
+    box-shadow: 0 0 0 3px rgba(25,199,138,.12);
+  }
+  .currency {
+    display: flex;
+    align-items: center;
+    background: #0b1321;
+    border: 1px solid #26354a;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .currency:focus-within {
+    border-color: #19c78a;
+    box-shadow: 0 0 0 3px rgba(25,199,138,.12);
+  }
+  .currency .prefix {
+    padding: 0 4px 0 12px;
+    color: #8b9ab0;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .currency input {
+    background: transparent;
+    border: none;
+    color: #edf4ff;
+    padding: 11px 12px 11px 4px;
+    width: 100%;
+    max-width: 100%;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+    min-width: 0;
+  }
+
+  /* ============================================================
+     BOTÕES
+     ============================================================ */
+  .btn {
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: .15s;
+    touch-action: manipulation;
+    line-height: 1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn-primary { background: #19c78a; color: #062016; }
+  .btn-secondary { background: #111c2c; border: 1px solid #2a3a50; color: #dbe6f5; }
+  .btn-nav { background: #111c2c; border: 1px solid #2a3a50; color: #7dd3fc; }
+  .btn-nav:hover { border-color: #53c7e8; color: #53c7e8; }
+  .btn-sm { padding: 8px 12px; font-size: 11px; }
+
+  /* ============================================================
+     MÉTRICAS
+     ============================================================ */
+  .metric {
+    background: linear-gradient(145deg, #142238, #101827);
+    border: 1px solid #25354a;
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .metric .lbl {
+    font-size: 10px;
+    color: #8b9ab0;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+  }
+  .metric .val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .metric .val.pos { color: #38d99d; }
+  .metric .val.neg { color: #fda4af; }
+
+  /* ============================================================
+     RESUMO / LINHAS
+     ============================================================ */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 6px 0;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .row .k { color: #8b9ab0; flex-shrink: 0; }
+  .row strong {
+    text-align: right;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1;
+    text-align: right;
+  }
+
+  /* ============================================================
+     ALERTAS
+     ============================================================ */
+  .alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .alert-ok   { background: rgba(25,199,138,.1); border: 1px solid rgba(25,199,138,.3); color: #52e4ad; }
+  .alert-warn { background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); color: #fcd34d; }
+  .alert-err  { background: rgba(244,63,94,.1);  border: 1px solid rgba(244,63,94,.3);  color: #fda4af; }
+  .alert-info { background: rgba(83,199,232,.1); border: 1px solid rgba(83,199,232,.3); color: #7dd3fc; }
+
+  /* ============================================================
+     TABELA — contenção total
+     ============================================================ */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: 280px;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  th {
+    text-align: left;
+    padding: 8px 4px;
+    font-size: 9px;
+    color: #8b9ab0;
+    text-transform: uppercase;
+    border-bottom: 1px solid #202c3e;
+    position: sticky;
+    top: 0;
+    background: #101827;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  td {
+    padding: 6px 4px;
+    border-bottom: 1px solid rgba(32,44,62,.4);
+    white-space: nowrap;
+  }
+  .right { text-align: right; }
+
+  /* ============================================================
+     FONTES / METODOLOGIA
+     ============================================================ */
+  .src {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #94a3b8;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .src-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    min-width: 0;
+  }
+  .src-item > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .src-status { font-weight: 700; flex-shrink: 0; }
+  .src-status.ok   { color: #52e4ad; }
+  .src-status.warn { color: #fcd34d; }
+  .src-status.err  { color: #fda4af; }
+  .src-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+  }
+  .src-grid > * { min-width: 0; }
+
+  /* ============================================================
+     CABEÇALHO
+     ============================================================ */
+  .hdr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    min-width: 0;
+  }
+  .hdr-brand { min-width: 0; }
+  .hdr-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .hdr-nav > * { min-width: 0; }
+
+  /* ============================================================
+     SUBTÍTULOS / GRÁFICO
+     ============================================================ */
+  .panel-h { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .sub-h   { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .chart-sub { font-size: 10px; color: #8b9ab0; margin-bottom: 10px; }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 220px;
+    overflow: hidden;
+  }
+  .chart-wrap canvas {
+    max-width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    text-align: center;
+    font-size: 10px;
+    color: #475569;
+    padding: 20px 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* ============================================================
+     BREAKPOINTS
+     ============================================================ */
+  @media (max-width: 900px) {
+    .cols-2,
+    .cols-2-1 { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 12px 12px; }
+    .glass { padding: 14px; border-radius: 12px; }
+    .hdr { gap: 10px; }
+    .hdr-nav { width: 100%; }
+    .hdr-nav > * { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .cols-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric { padding: 10px; border-radius: 10px; }
+    .metric .val { font-size: 15px; }
+    .metric .lbl { font-size: 9px; margin-bottom: 4px; }
+    .chart-wrap { height: 180px; }
+    .panel-h { font-size: 13px; }
+    .sub-h { font-size: 12px; }
+    .src-grid { grid-template-columns: minmax(0, 1fr); }
+    .table-wrap { max-height: 240px; }
+    table { font-size: 10px; min-width: 460px; }
+    th, td { padding: 5px 3px; }
+    .btn { font-size: 13px; padding: 12px 14px; }
+    .btn-sm { padding: 8px 10px; font-size: 10px; }
+    .brand { font-size: 16px; }
+    .sub { font-size: 11px; }
+    footer { padding: 14px 0; font-size: 9px; }
+    .row { font-size: 11px; }
+  }
+
+  @media (max-width: 380px) {
+    body { padding: 8px; }
+    .cols-kpi { grid-template-columns: minmax(0, 1fr); }
+    .metric .val { font-size: 15px; }
+    .glass { padding: 12px; border-radius: 10px; }
+    .btn-sm { font-size: 9px; padding: 7px 4px; }
+    .brand { font-size: 15px; }
+    .sub { font-size: 10px; }
+    table { min-width: 420px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .no-print { display: none !important; }
+    .glass, .metric { background: #fff; border: 1px solid #ccc; color: #000; }
+    .cols-2, .cols-2-1, .grid-2, .src-grid { grid-template-columns: 1fr !important; }
+    .chart-wrap { height: 180px; }
+    .table-wrap { max-height: none; overflow: visible; }
+    table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ==================== CABEÇALHO ==================== -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <div class="brand">◈ ATLAS<span class="dot">.</span>FINANCE</div>
+      <div class="sub">Calculadora · v1.4 · CDI · Selic · IPCA · Dias úteis</div>
+    </div>
+    <nav class="hdr-nav no-print">
+      <a href="index.html" class="btn btn-nav btn-sm" title="Voltar ao guia de investimentos">📖 Guia</a>
+      <button id="runTests" class="btn btn-secondary btn-sm">▶ Testes</button>
+      <button id="exportCsv" class="btn btn-secondary btn-sm">↓ CSV</button>
+      <button id="exportPdf" class="btn btn-primary btn-sm">↗ PDF</button>
+    </nav>
+  </header>
+
+  <div id="status"></div>
+
+  <div class="grid cols-2">
+
+    <!-- ==================== PARÂMETROS ==================== -->
+    <section class="glass">
+      <h2 class="panel-h">Parâmetros</h2>
+
+      <div style="margin-bottom:12px">
+        <label class="label">Produto</label>
+        <select id="produto" class="field">
+          <option value="CDB">CDB — tributável (tabela regressiva)</option>
+          <option value="LCI">LCI — isento de IR (PF)</option>
+          <option value="LCA">LCA — isento de IR (PF)</option>
+          <option value="Tesouro">Tesouro Prefixado — tributável</option>
+          <option value="Outro">Outro (taxa personalizada)</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label class="label">Rentabilidade</label>
+        <select id="rateMode" class="field">
+          <option value="manual">Taxa manual</option>
+          <option value="cdi">CDI atual (BCB)</option>
+          <option value="selic">Selic atual (BCB)</option>
+        </select>
+      </div>
+
+      <div id="rateWrap" style="margin-bottom:12px">
+        <label class="label" for="rate">Taxa anual (%)</label>
+        <input id="rate" type="number" min="0" max="100" step="0.1" value="12" class="field">
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="label" for="initial">Aporte inicial</label>
+          <div class="currency">
+            <span class="prefix">R$</span>
+            <input id="initial" type="text" inputmode="decimal" value="10.000,00" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <label class="label" for="monthly">Aporte mensal</label>
+          <div class="currency">
+            <span class="prefix">R$</span>
+            <input id="monthly" type="text" inputmode="decimal" value="1.000,00" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="label" for="dataInicio">1º aporte</label>
+          <input id="dataInicio" type="date" value="2025-01-02" class="field">
+        </div>
+        <div>
+          <label class="label" for="dataResgate">Resgate</label>
+          <input id="dataResgate" type="date" value="2030-01-02" class="field">
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <label class="label">Ajuste inflacionário</label>
+        <select id="inflationMode" class="field">
+          <option value="ipca">IPCA oficial (IBGE)</option>
+          <option value="manual">Inflação manual</option>
+        </select>
+      </div>
+      <div id="manualInfWrap" style="display:none;margin-bottom:14px">
+        <label class="label" for="inflationManual">Inflação anual manual (%)</label>
+        <input id="inflationManual" type="number" step="0.1" value="4.5" class="field">
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <button id="calculate" class="btn btn-primary" style="flex:1">Calcular</button>
+        <button id="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTADOS ==================== -->
+    <section>
+      <div class="grid cols-kpi" style="margin-bottom:16px">
+        <div class="metric"><div class="lbl">Valor bruto</div><div id="kBruto" class="val">R$ 0,00</div></div>
+        <div class="metric"><div class="lbl">Total investido</div><div id="kInv" class="val">R$ 0,00</div></div>
+        <div class="metric"><div class="lbl">IR estimado</div><div id="kIR" class="val neg">R$ 0,00</div></div>
+        <div class="metric"><div class="lbl">Valor líquido</div><div id="kLiq" class="val pos">R$ 0,00</div></div>
+      </div>
+
+      <div class="grid cols-2-1" style="margin-bottom:16px">
+        <div class="glass">
+          <h3 class="sub-h">Evolução do patrimônio</h3>
+          <div class="chart-sub">Bruto e líquido por aporte</div>
+          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        </div>
+        <div class="glass">
+          <h3 class="sub-h">Resumo</h3>
+          <div class="row"><span class="k">Bruto</span><strong id="rBruto">—</strong></div>
+          <div class="row"><span class="k">IR</span><strong id="rIR" style="color:#fda4af">—</strong></div>
+          <div class="row" style="border-top:1px solid #202c3e;margin-top:4px;padding-top:8px"><span class="k">Líquido</span><strong id="rLiq" style="color:#38d99d">—</strong></div>
+          <div class="row"><span class="k">Real (IPCA)</span><strong id="rReal">—</strong></div>
+          <div class="row"><span class="k">Rent. líq. a.a.</span><strong id="rAA">—</strong></div>
+          <div id="rExtra" style="margin-top:12px;padding-top:10px;border-top:1px solid #202c3e;font-size:10px;color:#64748b;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere"></div>
+        </div>
+      </div>
+
+      <div class="glass" style="margin-bottom:16px">
+        <h3 style="font-size:13px;font-weight:700;color:#fff;margin-bottom:10px">Detalhamento por aporte</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th class="right">Investido</th>
+                <th class="right">Dias úteis</th>
+                <th class="right">Bruto</th>
+                <th class="right">IR</th>
+                <th class="right">Líquido</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass">
+        <h3 style="font-size:13px;font-weight:700;color:#fff;margin-bottom:10px">Fontes e metodologia</h3>
+        <div id="sources" class="src"><p>Calculando…</p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    ATLAS FINANCE v1.4 · Dados: BCB SGS · IBGE Agregados · BrasilAPI · Ferramenta educacional
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  if (typeof Decimal === "undefined") {
+    document.body.innerHTML = '<div style="padding:40px;color:#fda4af;font-family:sans-serif">Erro: biblioteca Decimal.js não carregou. Verifique a conexão e recarregue.</div>';
+    return;
+  }
+
+  const D = Decimal;
+  const $ = id => document.getElementById(id);
+  const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const NUM = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtBRL = v => BRL.format(v instanceof D ? v.toNumber() : Number(v));
+  const fmtPct = v => NUM.format(v instanceof D ? v.toNumber() : Number(v)) + "%";
+
+  const FALLBACK = {
+    cdiAnnual: new D("0.1065"),
+    selicAnnual: new D("0.1115"),
+    ipcaAnnual: new D("0.045")
+  };
+
+  let lastResult = null;
+  let chart = null;
+
+  // ─── CURRENCY INPUTS ────────────────────────────────────────────────────
+  function formatBR(n) { return NUM.format(Number(n) || 0); }
+  function parseBR(str) {
+    if (typeof str === "number") return str;
+    const s = String(str || "").trim();
+    if (!s) return 0;
+    const clean = s.replace(/\./g, "").replace(",", ".");
+    const n = parseFloat(clean);
+    return isFinite(n) ? n : 0;
+  }
+  function setupCurrencyInput(el) {
+    el.value = formatBR(parseBR(el.value));
+    el.addEventListener("focus", () => {
+      const n = parseBR(el.value);
+      el.value = n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+      setTimeout(() => el.select(), 0);
+    });
+    el.addEventListener("input", () => {
+      let v = el.value.replace(/[^\d,]/g, "");
+      const parts = v.split(",");
+      if (parts.length > 2) v = parts[0] + "," + parts.slice(1).join("");
+      el.value = v;
+    });
+    el.addEventListener("blur", () => {
+      const n = parseBR(el.value);
+      el.value = formatBR(n);
+    });
+  }
+
+  // ─── API HELPERS ────────────────────────────────────────────────────────
+  async function fetchJSON(url, timeoutMs = 12000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function isoBR(d) {
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    return `${dd}/${mm}/${d.getFullYear()}`;
+  }
+
+  async function fetchBCB(code) {
+    const hoje = new Date();
+    const ini = new Date(hoje.getTime() - 45 * 86400000);
+    const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${code}/dados?formato=json&dataInicial=${isoBR(ini)}&dataFinal=${isoBR(hoje)}`;
+    try {
+      const json = await fetchJSON(url);
+      if (!Array.isArray(json) || !json.length) throw new Error("resposta vazia");
+      const last = json[json.length - 1];
+      const daily = parseFloat(String(last.valor).replace(",", ".")) / 100;
+      if (!isFinite(daily) || daily <= 0 || daily > 0.01) throw new Error("valor inválido: " + last.valor);
+      const annual = Math.pow(1 + daily, 252) - 1;
+      return { ok: true, daily, annual, dataRef: last.data };
+    } catch (e) {
+      return { ok: false, erro: e.message };
+    }
+  }
+
+  async function fetchIPCA() {
+    const url = "https://servicodados.ibge.gov.br/api/v3/agregados/1419/periodos/-12/variaveis/63?localidades=N1[all]";
+    try {
+      const json = await fetchJSON(url);
+      const serie = json?.[0]?.resultados?.[0]?.series?.[0]?.serie;
+      if (!serie || typeof serie !== "object") throw new Error("estrutura inesperada");
+      const entries = Object.entries(serie).sort((a, b) => a[0].localeCompare(b[0]));
+      if (!entries.length) throw new Error("série vazia");
+      let acc = 1;
+      const dados = [];
+      for (const [per, raw] of entries) {
+        const v = parseFloat(String(raw).replace(",", ".")) / 100;
+        if (!isFinite(v)) continue;
+        acc *= 1 + v;
+        dados.push({ periodo: per, valor: v });
+      }
+      const annual = acc - 1;
+      if (!isFinite(annual)) throw new Error("acúmulo inválido");
+      return { ok: true, annual, dados, dataRef: entries[entries.length - 1][0] };
+    } catch (e) {
+      return { ok: false, erro: e.message };
+    }
+  }
+
+  async function fetchFeriados(anos) {
+    const set = new Set();
+    for (const a of anos) {
+      try {
+        const json = await fetchJSON(`https://brasilapi.com.br/api/feriados/v1/${a}`);
+        if (Array.isArray(json)) json.forEach(f => set.add(f.date));
+      } catch (_) {}
+    }
+    return set;
+  }
+
+  // ─── DIAS ÚTEIS / TRIBUTAÇÃO / SIMULAÇÃO ───────────────────────────────
+  function isDiaUtil(d, fer) {
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) return false;
+    const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    return !fer.has(iso);
+  }
+  function contarDU(ini, fim, fer) {
+    if (fim <= ini) return 0;
+    let n = 0;
+    const cur = new Date(ini);
+    while (cur < fim) { cur.setDate(cur.getDate() + 1); if (isDiaUtil(cur, fer)) n++; }
+    return n;
+  }
+  function diasCorridos(ini, fim) { return Math.max(0, Math.floor((fim - ini) / 86400000)); }
+  function aliquotaIR(dc) {
+    if (dc <= 180) return new D("0.225");
+    if (dc <= 360) return new D("0.20");
+    if (dc <= 720) return new D("0.175");
+    return new D("0.15");
+  }
+  function simularAporte(valor, taxaAnual, dIni, dFim, fer, isento) {
+    const du = contarDU(dIni, dFim, fer);
+    const iDia = Math.pow(1 + taxaAnual, 1 / 252) - 1;
+    const vf = new D(valor).times(Math.pow(1 + iDia, du));
+    const rend = vf.minus(valor);
+    let ir = new D(0), aliq = new D(0);
+    if (!isento && rend.gt(0)) {
+      aliq = aliquotaIR(diasCorridos(dIni, dFim));
+      ir = rend.times(aliq);
+    }
+    return { dIni, valorInvest: new D(valor), du, vf, rend, aliq, ir, liq: vf.minus(ir), isento };
+  }
+  function gerarAportes(dIniISO, dFimISO, inicial, mensal) {
+    const ini = new Date(dIniISO + "T00:00:00");
+    const fim = new Date(dFimISO + "T00:00:00");
+    const arr = [{ data: new Date(ini), valor: inicial }];
+    if (fim <= ini) return arr;
+    let y = ini.getFullYear(), m = ini.getMonth(), dia = ini.getDate();
+    while (true) {
+      m++;
+      if (m > 11) { m = 0; y++; }
+      const last = new Date(y, m + 1, 0).getDate();
+      const cand = new Date(y, m, Math.min(dia, last));
+      if (cand >= fim) break;
+      arr.push({ data: cand, valor: mensal });
+    }
+    return arr;
+  }
+
+  // ─── MAIN ───────────────────────────────────────────────────────────────
+  async function calcular() {
+    const btn = $("calculate");
+    btn.disabled = true;
+    btn.textContent = "Calculando…";
+    try {
+      const produto = $("produto").value;
+      const rateMode = $("rateMode").value;
+      const isento = produto === "LCI" || produto === "LCA";
+      const inicial = new D(parseBR($("initial").value));
+      const mensal = new D(parseBR($("monthly").value));
+      const dIni = $("dataInicio").value;
+      const dFim = $("dataResgate").value;
+
+      if (!dIni || !dFim || new Date(dFim) <= new Date(dIni)) {
+        throw new Error("Verifique as datas: resgate deve ser posterior ao início.");
+      }
+
+      const anos = [];
+      for (let a = new Date(dIni).getFullYear(); a <= new Date(dFim).getFullYear(); a++) anos.push(a);
+
+      const [cdiRes, selicRes, ipcaRes, feriados] = await Promise.all([
+        fetchBCB(12), fetchBCB(11), fetchIPCA(), fetchFeriados(anos),
+      ]);
+
+      let taxaAnual, taxaFonte;
+      if (rateMode === "cdi") {
+        if (cdiRes.ok) { taxaAnual = new D(cdiRes.annual); taxaFonte = "CDI atual (BCB)"; }
+        else { taxaAnual = FALLBACK.cdiAnnual; taxaFonte = "fallback CDI"; }
+      } else if (rateMode === "selic") {
+        if (selicRes.ok) { taxaAnual = new D(selicRes.annual); taxaFonte = "Selic atual (BCB)"; }
+        else { taxaAnual = FALLBACK.selicAnnual; taxaFonte = "fallback Selic"; }
+      } else {
+        taxaAnual = new D(parseFloat($("rate").value) || 0).div(100);
+        taxaFonte = "manual";
+        if (taxaAnual.lte(0)) throw new Error("Informe uma taxa anual maior que zero.");
+      }
+
+      let ipcaAnnual, ipcaFonte;
+      if ($("inflationMode").value === "ipca") {
+        if (ipcaRes.ok) { ipcaAnnual = new D(ipcaRes.annual); ipcaFonte = "IPCA 12m (IBGE)"; }
+        else { ipcaAnnual = FALLBACK.ipcaAnnual; ipcaFonte = "fallback IPCA"; }
+      } else {
+        ipcaAnnual = new D(parseFloat($("inflationManual").value) || 0).div(100);
+        ipcaFonte = "manual";
+      }
+
+      const aportes = gerarAportes(dIni, dFim, inicial, mensal);
+      const resultados = aportes.map(a =>
+        simularAporte(a.valor, taxaAnual.toNumber(), a.data, new Date(dFim + "T00:00:00"), feriados, isento)
+      );
+
+      const totInv = resultados.reduce((s, r) => s.plus(r.valorInvest), new D(0));
+      const totBruto = resultados.reduce((s, r) => s.plus(r.vf), new D(0));
+      const totIR = resultados.reduce((s, r) => s.plus(r.ir), new D(0));
+      const totLiq = totBruto.minus(totIR);
+
+      const anosTot = new D(diasCorridos(new Date(dIni), new Date(dFim))).div(365);
+      const inflAcum = D.pow(new D(1).plus(ipcaAnnual), anosTot).minus(1);
+      const valorReal = totLiq.div(new D(1).plus(inflAcum));
+      const rentAA = anosTot.gt(0) && totInv.gt(0)
+        ? D.pow(totLiq.div(totInv), new D(1).div(anosTot)).minus(1)
+        : new D(0);
+
+      lastResult = {
+        produto, isento, taxaAnual, taxaFonte, ipcaAnnual, ipcaFonte,
+        dIni, dFim, resultados, totInv, totBruto, totIR, totLiq, valorReal, inflAcum, rentAA,
+        cdiRes, selicRes, ipcaRes, feriadosCount: feriados.size,
+      };
+      render(lastResult);
+      renderStatus(lastResult);
+
+    } catch (err) {
+      $("status").innerHTML = '<div class="alert alert-err">Erro: ' + err.message + "</div>";
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Calcular";
+    }
+  }
+
+  // ─── RENDER ─────────────────────────────────────────────────────────────
+  function renderStatus(r) {
+    const items = [];
+    items.push(r.cdiRes.ok
+      ? `<span class="src-status ok">✓</span> <span><strong>CDI</strong>: BCB SGS 12 — ${r.cdiRes.dataRef} · ${(r.cdiRes.daily * 100).toFixed(4)}%/dia → ${(r.cdiRes.annual * 100).toFixed(2)}% a.a.</span>`
+      : `<span class="src-status err">✗</span> <span><strong>CDI</strong>: indisponível (${r.cdiRes.erro}) — fallback ${(FALLBACK.cdiAnnual.toNumber() * 100).toFixed(2)}% a.a.</span>`);
+
+    items.push(r.selicRes.ok
+      ? `<span class="src-status ok">✓</span> <span><strong>Selic</strong>: BCB SGS 11 — ${r.selicRes.dataRef} · ${(r.selicRes.daily * 100).toFixed(4)}%/dia → ${(r.selicRes.annual * 100).toFixed(2)}% a.a.</span>`
+      : `<span class="src-status err">✗</span> <span><strong>Selic</strong>: indisponível (${r.selicRes.erro}) — fallback ${(FALLBACK.selicAnnual.toNumber() * 100).toFixed(2)}% a.a.</span>`);
+
+    items.push(r.ipcaRes.ok
+      ? `<span class="src-status ok">✓</span> <span><strong>IPCA</strong>: IBGE 1419 — ${r.ipcaRes.dados.length} meses (últ. ${r.ipcaRes.dataRef}) · acum. 12m = ${(r.ipcaRes.annual * 100).toFixed(2)}%</span>`
+      : `<span class="src-status err">✗</span> <span><strong>IPCA</strong>: indisponível (${r.ipcaRes.erro}) — fallback ${(FALLBACK.ipcaAnnual.toNumber() * 100).toFixed(2)}% a.a.</span>`);
+
+    items.push(`<span class="src-status ok">✓</span> <span><strong>Feriados</strong>: BrasilAPI — ${r.feriadosCount} datas</span>`);
+
+    const anyFail = !r.cdiRes.ok || !r.selicRes.ok || !r.ipcaRes.ok;
+    const banner = anyFail
+      ? `<div class="alert alert-warn">Algumas APIs oficiais não responderam. Cálculo concluído com <strong>valores de fallback</strong>.</div>`
+      : `<div class="alert alert-ok">Todas as fontes oficiais responderam. Cálculo auditável com dados reais.</div>`;
+
+    $("status").innerHTML = banner + '<div class="src">' + items.map(i => '<div class="src-item">' + i + "</div>").join("") + "</div>";
+  }
+
+  function render(r) {
+    $("kBruto").textContent = fmtBRL(r.totBruto);
+    $("kInv").textContent = fmtBRL(r.totInv);
+    $("kIR").textContent = r.isento ? "Isento" : fmtBRL(r.totIR);
+    $("kLiq").textContent = fmtBRL(r.totLiq);
+
+    $("rBruto").textContent = fmtBRL(r.totBruto);
+    $("rIR").textContent = r.isento ? "—" : fmtBRL(r.totIR);
+    $("rLiq").textContent = fmtBRL(r.totLiq);
+    $("rReal").textContent = fmtBRL(r.valorReal);
+    $("rAA").textContent = fmtPct(r.rentAA.times(100));
+
+    $("rExtra").innerHTML =
+      `<div>Taxa: ${fmtPct(r.taxaAnual.times(100))} a.a. (${r.taxaFonte})</div>` +
+      `<div>IPCA: ${fmtPct(r.ipcaAnnual.times(100))} a.a. (${r.ipcaFonte})</div>` +
+      `<div>Inflação no período: ${fmtPct(r.inflAcum.times(100))}</div>` +
+      `<div>Aportes: ${r.resultados.length}</div>`;
+
+    $("tbody").innerHTML = r.resultados.map(x => `
+      <tr>
+        <td>${x.dIni.toLocaleDateString("pt-BR")}</td>
+        <td class="right">${fmtBRL(x.valorInvest)}</td>
+        <td class="right">${x.du}</td>
+        <td class="right">${fmtBRL(x.vf)}</td>
+        <td class="right">${x.isento ? "—" : fmtBRL(x.ir)}</td>
+        <td class="right">${fmtBRL(x.liq)}</td>
+      </tr>`).join("");
+
+    if (chart) chart.destroy();
+    chart = new Chart($("chart"), {
+      type: "line",
+      data: {
+        labels: r.resultados.map(x => x.dIni.toLocaleDateString("pt-BR", { month: "2-digit", year: "2-digit" })),
+        datasets: [
+          { label: "Bruto", data: r.resultados.map(x => x.vf.toNumber()), borderColor: "#19c78a", backgroundColor: "rgba(25,199,138,.08)", fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 },
+          { label: "Líquido", data: r.resultados.map(x => x.liq.toNumber()), borderColor: "#53c7e8", borderDash: [4, 4], tension: 0.25, pointRadius: 0, borderWidth: 1.5 },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#718198", maxTicksLimit: 6, font: { size: 10 } } },
+          y: { grid: { color: "rgba(139,154,176,.12)" }, ticks: { color: "#718198", font: { size: 10 }, callback: v => new Intl.NumberFormat("pt-BR", { notation: "compact", style: "currency", currency: "BRL" }).format(v) } },
+        },
+      },
+    });
+
+    $("sources").innerHTML =
+      `<div class="src-grid">
+        <div>
+          <div style="color:#fff;font-weight:700;margin-bottom:6px">Proveniência</div>
+          <div>CDI: ${r.cdiRes.ok ? `BCB SGS 12 · ${r.cdiRes.dataRef}` : "fallback"}</div>
+          <div>Selic: ${r.selicRes.ok ? `BCB SGS 11 · ${r.selicRes.dataRef}` : "fallback"}</div>
+          <div>IPCA: ${r.ipcaRes.ok ? `IBGE 1419 · ${r.ipcaRes.dados.length} meses` : "fallback"}</div>
+          <div>Feriados: BrasilAPI · ${r.feriadosCount}</div>
+        </div>
+        <div>
+          <div style="color:#fff;font-weight:700;margin-bottom:6px">Premissas</div>
+          <div>Capitalização composta em dias úteis (base 252).</div>
+          <div>IR por aporte: tabela regressiva.</div>
+          <div>LCI/LCA: isentos de IR (PF).</div>
+          <div>Motor v1.4 · ${new Date().toLocaleString("pt-BR")}</div>
+        </div>
+      </div>`;
+  }
+
+  // ─── TESTES ─────────────────────────────────────────────────────────────
+  function executarTestes() {
+    const fer = new Set();
+    const casos = [];
+    let r = simularAporte(10000, 0.12, new Date("2024-01-02T00:00:00"), new Date("2025-01-02T00:00:00"), fer, false);
+    casos.push({ nome: "CDB 12% / 1 ano", ok: Math.abs(r.vf.toNumber() - 11200) < 100 && r.ir.gt(0) && r.ir.lt(350), info: `VF=${fmtBRL(r.vf)}, IR=${fmtBRL(r.ir)}` });
+    r = simularAporte(10000, 0.10, new Date("2024-01-02T00:00:00"), new Date("2025-01-02T00:00:00"), fer, true);
+    casos.push({ nome: "LCI 10% / 1 ano", ok: Math.abs(r.vf.toNumber() - 11000) < 100 && r.ir.eq(0), info: `VF=${fmtBRL(r.vf)}, IR=${fmtBRL(r.ir)}` });
+    casos.push({ nome: "IR 100 dias = 22,5%", ok: aliquotaIR(100).eq("0.225"), info: fmtPct(aliquotaIR(100).times(100)) });
+    casos.push({ nome: "IR 800 dias = 15%", ok: aliquotaIR(800).eq("0.15"), info: fmtPct(aliquotaIR(800).times(100)) });
+    casos.push({ nome: "Parse '10.000,00'", ok: parseBR("10.000,00") === 10000, info: String(parseBR("10.000,00")) });
+    casos.push({ nome: "Parse '1.234,56'", ok: Math.abs(parseBR("1.234,56") - 1234.56) < 0.01, info: String(parseBR("1.234,56")) });
+    const falhas = casos.filter(c => !c.ok).length;
+    $("status").innerHTML = `<div class="alert alert-info">Testes: <strong>${casos.length - falhas}/${casos.length}</strong> aprovados</div>` +
+      casos.map(c => `<div class="alert ${c.ok ? "alert-ok" : "alert-err"}" style="margin-bottom:4px">${c.ok ? "✔" : "✘"} ${c.nome} — ${c.info}</div>`).join("");
+  }
+
+  // ─── CSV ────────────────────────────────────────────────────────────────
+  function exportarCSV() {
+    if (!lastResult) { $("status").innerHTML = '<div class="alert alert-info">Calcule primeiro.</div>'; return; }
+    const r = lastResult;
+    const linhas = [
+      ["Aporte", "Investido", "Dias úteis", "Bruto", "IR", "Líquido"],
+      ...r.resultados.map(x => [x.dIni.toLocaleDateString("pt-BR"), x.valorInvest.toFixed(2), x.du, x.vf.toFixed(2), x.ir.toFixed(2), x.liq.toFixed(2)]),
+      [],
+      ["TOTAL", r.totInv.toFixed(2), "", r.totBruto.toFixed(2), r.totIR.toFixed(2), r.totLiq.toFixed(2)],
+      ["Valor real (IPCA)", r.valorReal.toFixed(2)],
+      ["Taxa anual", r.taxaAnual.times(100).toFixed(4) + "%", r.taxaFonte],
+      ["IPCA anual", r.ipcaAnnual.times(100).toFixed(4) + "%", r.ipcaFonte],
+    ];
+    const csv = linhas.map(l => l.map(v => `"${v}"`).join(";")).join("\r\n");
+    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "atlas-finance.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // ─── WIRING ─────────────────────────────────────────────────────────────
+  window.addEventListener("DOMContentLoaded", () => {
+    setupCurrencyInput($("initial"));
+    setupCurrencyInput($("monthly"));
+
+    $("calculate").addEventListener("click", calcular);
+    $("runTests").addEventListener("click", executarTestes);
+    $("exportCsv").addEventListener("click", exportarCSV);
+    $("exportPdf").addEventListener("click", () => window.print());
+    $("rateMode").addEventListener("change", e => { $("rateWrap").style.display = e.target.value === "manual" ? "" : "none"; });
+    $("inflationMode").addEventListener("change", e => { $("manualInfWrap").style.display = e.target.value === "manual" ? "" : "none"; });
+    $("reset").addEventListener("click", () => {
+      $("produto").value = "CDB"; $("rateMode").value = "manual";
+      $("rateWrap").style.display = ""; $("rate").value = "12";
+      $("initial").value = "10.000,00"; $("monthly").value = "1.000,00";
+      $("dataInicio").value = "2025-01-02"; $("dataResgate").value = "2030-01-02";
+      $("inflationMode").value = "ipca"; $("manualInfWrap").style.display = "none";
+      $("status").innerHTML = ""; lastResult = null;
+    });
+
+    calcular();
+  });
+})();
+</script>
+</body>
+</html>
