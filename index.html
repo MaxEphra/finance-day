@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Formação do Investidor CPF Iniciante — 60 Perguntas Fundamentais</title>
   <style>
     :root {
@@ -20,7 +20,22 @@
       --sombra: 0 2px 12px rgba(0, 0, 0, 0.06);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ============================================================
+       RESET + PROTEÇÃO CONTRA OVERFLOW HORIZONTAL
+       (mesmas regras que corrigiram a calculadora)
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -30,14 +45,85 @@
       padding: 16px;
     }
 
-    .container { max-width: 860px; margin: 0 auto; }
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      min-width: 0;
+    }
 
-    header { text-align: center; padding: 32px 12px 20px; }
+    /* ============================================================
+       BARRA SUPERIOR (nova) — brand + botão calculadora
+       ============================================================ */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 4px 16px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--cinza-borda);
+      min-width: 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--azul);
+      min-width: 0;
+    }
+    .brand .icon {
+      color: var(--verde);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .brand .dot { color: var(--verde); }
+
+    .btn-calc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background: var(--azul);
+      color: var(--branco);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+      min-width: 0;
+      touch-action: manipulation;
+    }
+    .btn-calc:hover {
+      background: var(--azul-claro);
+      transform: translateY(-1px);
+    }
+    .btn-calc:active { transform: translateY(0); }
+
+    /* ============================================================
+       HEADER (original)
+       ============================================================ */
+    header { text-align: center; padding: 24px 12px 20px; }
     header h1 {
       font-size: 1.7rem; color: var(--azul);
       margin-bottom: 8px; letter-spacing: -0.3px;
+      overflow-wrap: anywhere;
     }
-    header p { color: var(--texto-suave); font-size: 0.95rem; max-width: 640px; margin: 0 auto; }
+    header p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin: 0 auto;
+      overflow-wrap: anywhere;
+    }
 
     .aviso {
       background: #fef9e7;
@@ -47,6 +133,7 @@
       font-size: 0.88rem;
       color: #7d6608;
       margin: 20px 0;
+      overflow-wrap: anywhere;
     }
 
     /* BUSCA */
@@ -68,6 +155,8 @@
       background: var(--branco);
       -webkit-appearance: none;
       appearance: none;
+      font-family: inherit;
+      min-width: 0;
     }
     .busca-wrap input:focus { border-color: var(--azul-claro); }
 
@@ -77,6 +166,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin: 12px 0 12px;
+      min-width: 0;
     }
     .modulos-nav button {
       padding: 8px 14px;
@@ -89,6 +179,7 @@
       transition: all 0.2s;
       white-space: nowrap;
       font-family: inherit;
+      min-width: 0;
     }
     .modulos-nav button.ativo,
     .modulos-nav button:hover {
@@ -118,6 +209,7 @@
       color: var(--texto-suave);
       margin-bottom: 16px;
       font-size: 0.95rem;
+      overflow-wrap: anywhere;
     }
     .link-limpar {
       background: none;
@@ -131,7 +223,7 @@
     }
 
     /* MÓDULOS */
-    .modulo { margin-bottom: 36px; }
+    .modulo { margin-bottom: 36px; min-width: 0; }
     .modulo-titulo {
       font-size: 1.15rem;
       font-weight: 700;
@@ -139,6 +231,7 @@
       padding: 12px 0 8px;
       border-bottom: 2px solid var(--azul);
       margin-bottom: 16px;
+      overflow-wrap: anywhere;
     }
     .modulo-titulo span {
       font-weight: 400;
@@ -157,6 +250,7 @@
       overflow: hidden;
       box-shadow: var(--sombra);
       transition: border-color 0.2s;
+      min-width: 0;
     }
     .faq-item[open] { border-color: var(--azul-claro); }
     .faq-item summary {
@@ -171,6 +265,7 @@
       gap: 12px;
       color: var(--texto);
       transition: background 0.15s;
+      overflow-wrap: anywhere;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary:hover { background: #f0f4f8; }
@@ -180,7 +275,7 @@
       flex-shrink: 0;
       min-width: 28px;
     }
-    .faq-item summary .pergunta { flex: 1; }
+    .faq-item summary .pergunta { flex: 1; min-width: 0; }
     .faq-item summary .icone {
       font-size: 1.2rem;
       color: var(--azul-claro);
@@ -193,6 +288,7 @@
       padding: 0 18px 18px 46px;
       font-size: 0.92rem;
       color: var(--texto-suave);
+      overflow-wrap: anywhere;
     }
     .faq-conteudo h4 {
       font-size: 0.85rem;
@@ -214,6 +310,7 @@
       border-radius: 6px;
       margin: 12px 0;
       font-size: 0.9rem;
+      overflow-wrap: anywhere;
     }
     .exemplo strong { color: var(--azul); }
 
@@ -224,6 +321,7 @@
       border-radius: 6px;
       margin: 12px 0;
       font-size: 0.88rem;
+      overflow-wrap: anywhere;
     }
     .exercicio .gabarito {
       margin-top: 6px;
@@ -237,6 +335,7 @@
       margin-top: 12px;
       border-top: 1px solid var(--cinza-borda);
       padding-top: 8px;
+      overflow-wrap: anywhere;
     }
     .fontes a {
       color: var(--azul-claro);
@@ -248,22 +347,116 @@
     /* UTILITÁRIO */
     .oculto { display: none !important; }
 
+    /* ============================================================
+       RODAPÉ (original + CTA calculadora)
+       ============================================================ */
     footer {
       text-align: center;
       padding: 32px 12px 48px;
       font-size: 0.82rem;
       color: #85929e;
     }
+    footer p { overflow-wrap: anywhere; }
+
+    .footer-cta {
+      display: block;
+      max-width: 380px;
+      margin: 0 auto 24px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+      color: var(--branco);
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(26, 82, 118, 0.25);
+      transition: transform 0.15s, box-shadow 0.2s;
+      overflow-wrap: anywhere;
+    }
+    .footer-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(26, 82, 118, 0.35);
+    }
+    .footer-cta small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       FAB (mobile) — calculadora flutuante
+       ============================================================ */
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: var(--branco);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(26, 82, 118, 0.4);
+      z-index: 100;
+      transition: transform 0.15s, background 0.2s;
+      touch-action: manipulation;
+    }
+    .fab:hover, .fab:focus-visible {
+      background: var(--azul-claro);
+      transform: scale(1.06);
+    }
+
+    /* ============================================================
+       RESPONSIVIDADE
+       ============================================================ */
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      header { padding: 16px 4px 16px; }
+      header h1 { font-size: 1.4rem; }
+      header p { font-size: 0.9rem; }
+      .topbar { padding: 6px 2px 12px; }
+      .btn-calc { padding: 9px 14px; font-size: 0.85rem; }
+      .fab { display: flex; }
+    }
 
     @media (max-width: 520px) {
       .faq-conteudo { padding: 0 14px 16px 14px; }
-      header h1 { font-size: 1.4rem; }
       .modulos-nav button { padding: 7px 11px; font-size: 0.78rem; }
+      .brand { font-size: 0.88rem; }
+      .btn-calc { padding: 8px 12px; font-size: 0.8rem; }
+      .footer-cta { font-size: 0.9rem; padding: 14px 18px; }
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 8px; }
+      header h1 { font-size: 1.25rem; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .btn-calc { justify-content: center; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+
+    <!-- ============================================================
+         BARRA SUPERIOR (NOVA) — brand + botão calculadora
+         ============================================================ -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="icon">◈</span>
+        <span>ATLAS<span class="dot">.</span>FINANCE</span>
+      </div>
+      <a href="calculadora.html" class="btn-calc" title="Ir para a calculadora de investimentos">
+        🧮 Calculadora
+      </a>
+    </div>
+
     <header>
       <h1>Formação do Investidor CPF Iniciante</h1>
       <p>60 perguntas fundamentais para compreender onde você coloca seu dinheiro, quanto pode ganhar, quais riscos assume e como funciona a tributação.</p>
@@ -272,6 +465,14 @@
     <div class="aviso">
       <strong>Aviso educativo:</strong> este material é gratuito e não contém recomendação de compra ou venda de ativos. Todas as decisões de investimento são de responsabilidade exclusiva do leitor. Os dados têm caráter ilustrativo e devem ser conferidos nas fontes oficiais na data da consulta.
     </div>
+
+     <!-- ============================================================
+           CTA (NOVO) — link grande para a calculadora
+           ============================================================ -->
+      <a href="calculadora.html" class="footer-cta">
+        🧮 Abrir Calculadora de Investimentos
+        <small>Simule CDB, LCI, LCA e Tesouro com dados oficiais do BCB e IBGE</small>
+      </a>
 
     <div class="busca-wrap">
       <input type="search" id="busca" placeholder="Buscar por palavra-chave (ex.: Selic, FGC, CDB, inflação)…" aria-label="Buscar perguntas" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
